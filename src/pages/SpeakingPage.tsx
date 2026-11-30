@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { motion, MotionConfig } from 'framer-motion';
 import { ArrowUpRight, Instagram, Linkedin, Mail, Quote } from 'lucide-react';
 import SocialLinks, { INSTAGRAM_URL, LINKEDIN_URL } from '../components/SocialLinks';
+import EmailAddress, { CONTACT_EMAIL, CONTACT_MAILTO } from '../components/EmailAddress';
 import { CLUE_TRAIL_SUMMARY, PRODUCT_NAMES, UX_COFFEE_HOURS } from '../content/names';
 
 // ─── Shared animation presets (same as the other pages) ─────────────────────
@@ -23,7 +24,7 @@ const fadeIn = {
 const serif = { fontFamily: "'Cormorant Garamond', serif" };
 
 // Same contact route the rest of the site uses.
-const EMAIL_HREF = 'mailto:iansagabaen@gmail.com?subject=Speaking%20inquiry';
+const EMAIL_HREF = `${CONTACT_MAILTO}?subject=Speaking%20inquiry`;
 const LINKEDIN_HREF = LINKEDIN_URL;
 
 // ─── Content ────────────────────────────────────────────────────────────────
@@ -225,8 +226,7 @@ export default function SpeakingPage() {
                 style={{ borderRadius: '50%', objectFit: 'cover' }}
               />
               <span className="text-sm font-semibold tracking-tight text-stone-100 truncate max-[359px]:hidden">
-                <span className="sm:hidden">Ian Sagabaen</span>
-                <span className="hidden sm:inline">Ian Sagabaen: Designer · Builder · Mentor</span>
+                Ian Sagabaen
               </span>
             </Link>
             <div className="flex items-center gap-1 sm:gap-2 flex-shrink-0">
@@ -504,7 +504,10 @@ export default function SpeakingPage() {
                 >
                   <span className="flex items-center gap-4">
                     <Mail size={18} className="text-amber-400" aria-hidden="true" />
-                    <span className="text-sm font-semibold text-stone-200">Email me</span>
+                    <span className="flex flex-col min-w-0">
+                      <span className="text-sm font-semibold text-stone-200">Email me</span>
+                      <span className="text-sm text-stone-300 break-all">{CONTACT_EMAIL}</span>
+                    </span>
                   </span>
                   <ArrowUpRight size={16} className="text-stone-400 group-hover:text-amber-400 transition-colors" aria-hidden="true" />
                 </a>
@@ -547,7 +550,10 @@ export default function SpeakingPage() {
             <p className="text-xs text-stone-400 font-medium uppercase tracking-widest">
               © {new Date().getFullYear()} Ian Sagabaen
             </p>
-            <SocialLinks placement="footer" className="gap-2" />
+            <div className="flex flex-col sm:flex-row items-center gap-2">
+              <EmailAddress href={EMAIL_HREF} />
+              <SocialLinks placement="footer" className="gap-2" />
+            </div>
             <Link
               to="/"
               className="text-xs font-semibold uppercase tracking-widest text-stone-300 hover:text-amber-400 transition-colors"

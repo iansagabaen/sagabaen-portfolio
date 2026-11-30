@@ -2,6 +2,7 @@ import { ArrowUpRight } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import SocialLinks from '../components/SocialLinks';
+import EmailAddress, { CONTACT_MAILTO } from '../components/EmailAddress';
 
 const fadeUp = {
   initial: { opacity: 0, y: 24 },
@@ -36,14 +37,13 @@ export default function MediaHowWeUseAIPage() {
               style={{ borderRadius: '50%', objectFit: 'cover' }}
             />
             <span className="text-sm font-semibold tracking-tight text-stone-100 truncate max-[359px]:hidden">
-              <span className="sm:hidden">Ian Sagabaen</span>
-              <span className="hidden sm:inline">Ian Sagabaen: Designer · Builder · Mentor</span>
+              Ian Sagabaen
             </span>
           </Link>
           <div className="flex items-center gap-1 sm:gap-2 flex-shrink-0">
             <SocialLinks placement="header" />
             <a
-              href="mailto:iansagabaen@gmail.com"
+              href={CONTACT_MAILTO}
               className="whitespace-nowrap px-5 py-2 border border-amber-400/70 text-amber-400 text-xs font-bold rounded-full hover:bg-amber-400 hover:text-stone-950 transition-all duration-200"
             >
               Let's Talk
@@ -244,7 +244,10 @@ export default function MediaHowWeUseAIPage() {
           <p className="text-xs text-stone-600 font-medium uppercase tracking-widest">
             © {new Date().getFullYear()} Ian Sagabaen
           </p>
-          <SocialLinks placement="footer" className="gap-2" />
+          <div className="flex flex-col sm:flex-row items-center gap-2">
+            <EmailAddress />
+            <SocialLinks placement="footer" className="gap-2" />
+          </div>
           <div className="flex gap-8">
             {['Designer', 'Founder', 'Mentor'].map((label) => (
               <span key={label} className="text-[10px] font-bold uppercase tracking-[0.2em] text-stone-700">

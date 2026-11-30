@@ -10,6 +10,7 @@ import {
   Quote
 } from 'lucide-react';
 import SocialLinks, { LINKEDIN_URL, INSTAGRAM_URL } from '../components/SocialLinks';
+import EmailAddress, { CONTACT_EMAIL, CONTACT_MAILTO } from '../components/EmailAddress';
 import { CLUE_TRAIL_SUMMARY, PRODUCT_NAMES, UX_COFFEE_HOURS } from '../content/names';
 
 // ─── Shared fade-in animation preset ───────────────────────────────────────
@@ -154,8 +155,7 @@ export default function HomePage() {
             />
             <div className="min-w-0 max-[359px]:hidden">
               <span className="text-sm font-semibold tracking-tight text-stone-100 block truncate">
-                <span className="lg:hidden">Ian Sagabaen</span>
-                <span className="hidden lg:inline">Ian Sagabaen: Designer · Builder · Mentor</span>
+                Ian Sagabaen
               </span>
             </div>
           </motion.div>
@@ -182,7 +182,7 @@ export default function HomePage() {
           <div className="flex items-center gap-1 sm:gap-2 flex-shrink-0">
             <SocialLinks placement="header" />
             <a
-              href="mailto:iansagabaen@gmail.com"
+              href={CONTACT_MAILTO}
               className="whitespace-nowrap px-5 py-2 border border-amber-400/70 text-amber-400 text-xs font-bold rounded-full hover:bg-amber-400 hover:text-stone-950 transition-all duration-200"
             >
               Let's Talk
@@ -945,12 +945,15 @@ export default function HomePage() {
                 </p>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <a
-                    href="mailto:iansagabaen@gmail.com"
+                    href={CONTACT_MAILTO}
                     className="sm:col-span-2 flex items-center justify-between p-6 bg-stone-800/50 border border-stone-700/60 rounded-2xl hover:border-amber-400/40 hover:bg-stone-800/80 transition-all duration-200 group"
                   >
                     <div className="flex items-center gap-4">
                       <Mail size={18} className="text-amber-400" />
-                      <span className="text-sm font-semibold text-stone-200">Email me</span>
+                      <span className="flex flex-col min-w-0">
+                        <span className="text-sm font-semibold text-stone-200">Email me</span>
+                        <span className="text-sm text-stone-300 break-all">{CONTACT_EMAIL}</span>
+                      </span>
                     </div>
                     <ArrowUpRight size={16} className="text-stone-500 group-hover:text-amber-400 transition-colors" />
                   </a>
@@ -992,7 +995,10 @@ export default function HomePage() {
           <p className="text-xs text-stone-600 font-medium uppercase tracking-widest">
             © {new Date().getFullYear()} Ian Sagabaen
           </p>
-          <SocialLinks placement="footer" className="gap-2" />
+          <div className="flex flex-col sm:flex-row items-center gap-2">
+            <EmailAddress />
+            <SocialLinks placement="footer" className="gap-2" />
+          </div>
           <div className="flex gap-8">
             {['Designer', 'Founder', 'Mentor'].map((label) => (
               <span key={label} className="text-[10px] font-bold uppercase tracking-[0.2em] text-stone-700">
