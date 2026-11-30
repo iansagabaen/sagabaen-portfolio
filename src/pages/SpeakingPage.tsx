@@ -1,7 +1,9 @@
-import { useEffect } from 'react';
+import { useEffect, type ReactNode } from 'react';
 import { Link } from 'react-router-dom';
 import { motion, MotionConfig } from 'framer-motion';
-import { ArrowUpRight, Linkedin, Mail, Quote } from 'lucide-react';
+import { ArrowUpRight, Instagram, Linkedin, Mail, Quote } from 'lucide-react';
+import SocialLinks, { INSTAGRAM_URL, LINKEDIN_URL } from '../components/SocialLinks';
+import { CLUE_TRAIL_SUMMARY, PRODUCT_NAMES, UX_COFFEE_HOURS } from '../content/names';
 
 // ─── Shared animation presets (same as the other pages) ─────────────────────
 const fadeUp = {
@@ -22,7 +24,7 @@ const serif = { fontFamily: "'Cormorant Garamond', serif" };
 
 // Same contact route the rest of the site uses.
 const EMAIL_HREF = 'mailto:iansagabaen@gmail.com?subject=Speaking%20inquiry';
-const LINKEDIN_HREF = 'https://www.linkedin.com/in/iansagabaen/';
+const LINKEDIN_HREF = LINKEDIN_URL;
 
 // ─── Content ────────────────────────────────────────────────────────────────
 const talks = [
@@ -46,9 +48,23 @@ const talks = [
   }
 ];
 
+function UxCoffeeHoursLink() {
+  return (
+    <a
+      href={UX_COFFEE_HOURS.url}
+      target="_blank"
+      rel="noopener noreferrer"
+      className="text-amber-400 hover:text-amber-300 underline underline-offset-2"
+    >
+      {UX_COFFEE_HOURS.label}
+      <span className="sr-only"> (opens in a new tab)</span>
+    </a>
+  );
+}
+
 // Audience range, youngest to oldest. Audience-focused on purpose: no dates,
 // no named schools or events.
-const audiences = [
+const audiences: { level: string; focus: string; detail: ReactNode }[] = [
   {
     level: 'Elementary classrooms',
     focus: 'Hands-on art and design lessons',
@@ -70,8 +86,12 @@ const audiences = [
   {
     level: 'Early-career designers',
     focus: 'One-on-one career mentoring since 2020',
-    detail:
-      'Through ADPList and UX Coffee Hours I mentor aspiring and early-career designers on portfolios, interviews and career decisions. More than 30 mentees have left written recommendations.'
+    detail: (
+      <>
+        Through ADPList and <UxCoffeeHoursLink /> I mentor aspiring and early-career designers on portfolios,
+        interviews and career decisions. More than 30 mentees have left written recommendations.
+      </>
+    )
   }
 ];
 
@@ -204,17 +224,20 @@ export default function SpeakingPage() {
                 className="w-8 h-8 flex-shrink-0"
                 style={{ borderRadius: '50%', objectFit: 'cover' }}
               />
-              <span className="text-sm font-semibold tracking-tight text-stone-100 truncate">
+              <span className="text-sm font-semibold tracking-tight text-stone-100 truncate max-[359px]:hidden">
                 <span className="sm:hidden">Ian Sagabaen</span>
                 <span className="hidden sm:inline">Ian Sagabaen: Designer · Builder · Mentor</span>
               </span>
             </Link>
-            <a
-              href={EMAIL_HREF}
-              className="flex-shrink-0 px-5 py-2 border border-amber-400/70 text-amber-400 text-xs font-bold rounded-full hover:bg-amber-400 hover:text-stone-950 transition-all duration-200"
-            >
-              Let's Talk
-            </a>
+            <div className="flex items-center gap-1 sm:gap-2 flex-shrink-0">
+              <SocialLinks placement="header" />
+              <a
+                href={EMAIL_HREF}
+                className="whitespace-nowrap px-5 py-2 border border-amber-400/70 text-amber-400 text-xs font-bold rounded-full hover:bg-amber-400 hover:text-stone-950 transition-all duration-200"
+              >
+                Let's Talk
+              </a>
+            </div>
           </div>
         </nav>
 
@@ -326,10 +349,12 @@ export default function SpeakingPage() {
                   Francisco Bay Area. For more than 15 years he has designed products for enterprise teams and
                   everyday people. He was formerly a UX Design Lead at Google, from 2016 to 2026, where he led
                   UX strategy for enterprise systems across Workspace Security and Cloud. Today he builds small
-                  software products of his own, including Calendar Scout and Localemaps.
+                  software products of his own, including {PRODUCT_NAMES.calendarScout} and{' '}
+                  {PRODUCT_NAMES.clueTrail}, {CLUE_TRAIL_SUMMARY}.
                 </p>
                 <p>
-                  Since 2020 he has mentored aspiring designers around the world through ADPList and UX Coffee Hours,
+                  Since 2020 he has mentored aspiring designers around the world through ADPList and{' '}
+                  <UxCoffeeHoursLink />,
                   focusing on portfolios, interviews and career decisions. He speaks with audiences from elementary
                   classrooms to university product clubs about design careers, how design really works, and using
                   AI in product design.
@@ -475,7 +500,7 @@ export default function SpeakingPage() {
               <motion.div {...fadeUp} className="grid grid-cols-1 sm:grid-cols-2 gap-4 content-center">
                 <a
                   href={EMAIL_HREF}
-                  className="flex items-center justify-between p-6 bg-stone-800/50 border border-stone-700/60 rounded-2xl hover:border-amber-400/40 hover:bg-stone-800/80 transition-all duration-200 group"
+                  className="sm:col-span-2 flex items-center justify-between p-6 bg-stone-800/50 border border-stone-700/60 rounded-2xl hover:border-amber-400/40 hover:bg-stone-800/80 transition-all duration-200 group"
                 >
                   <span className="flex items-center gap-4">
                     <Mail size={18} className="text-amber-400" aria-hidden="true" />
@@ -497,6 +522,20 @@ export default function SpeakingPage() {
                   </span>
                   <ArrowUpRight size={16} className="text-stone-400 group-hover:text-amber-400 transition-colors" aria-hidden="true" />
                 </a>
+                <a
+                  href={INSTAGRAM_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-center justify-between p-6 bg-stone-800/50 border border-stone-700/60 rounded-2xl hover:border-amber-400/40 hover:bg-stone-800/80 transition-all duration-200 group"
+                >
+                  <span className="flex items-center gap-4">
+                    <Instagram size={18} className="text-amber-400" aria-hidden="true" />
+                    <span className="text-sm font-semibold text-stone-200">
+                      Instagram<span className="sr-only"> (opens in a new tab)</span>
+                    </span>
+                  </span>
+                  <ArrowUpRight size={16} className="text-stone-400 group-hover:text-amber-400 transition-colors" aria-hidden="true" />
+                </a>
               </motion.div>
             </div>
           </section>
@@ -508,6 +547,7 @@ export default function SpeakingPage() {
             <p className="text-xs text-stone-400 font-medium uppercase tracking-widest">
               © {new Date().getFullYear()} Ian Sagabaen
             </p>
+            <SocialLinks placement="footer" className="gap-2" />
             <Link
               to="/"
               className="text-xs font-semibold uppercase tracking-widest text-stone-300 hover:text-amber-400 transition-colors"

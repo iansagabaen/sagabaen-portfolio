@@ -1,6 +1,8 @@
 import { ArrowUpRight } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
+import SocialLinks, { INSTAGRAM_URL, LINKEDIN_URL } from '../components/SocialLinks';
+import { UX_COFFEE_HOURS } from '../content/names';
 
 const fadeUp = {
   initial: { opacity: 0, y: 24 },
@@ -21,22 +23,28 @@ export default function PodcastPage() {
     <div className="min-h-screen bg-stone-950 text-stone-100 font-sans selection:bg-amber-400 selection:text-stone-950">
       {/* Navigation */}
       <nav className="fixed top-0 left-0 right-0 z-50 bg-stone-950/90 backdrop-blur-xl border-b border-stone-800 px-6 py-4">
-        <div className="max-w-6xl mx-auto flex justify-between items-center">
-          <Link to="/" className="flex items-center gap-3 hover:opacity-80 transition-opacity">
+        <div className="max-w-6xl mx-auto flex justify-between items-center gap-3">
+          <Link to="/" className="flex items-center gap-3 min-w-0 hover:opacity-80 transition-opacity">
             <img
               src="/images/Generated Image June 29, 2026 - 12_09AM.png"
               alt="Ian Sagabaen"
               className="w-8 h-8 flex-shrink-0"
               style={{ borderRadius: '50%', objectFit: 'cover' }}
             />
-            <span className="text-sm font-semibold tracking-tight text-stone-100">Ian Sagabaen: Designer · Builder · Mentor</span>
+            <span className="text-sm font-semibold tracking-tight text-stone-100 truncate max-[359px]:hidden">
+              <span className="sm:hidden">Ian Sagabaen</span>
+              <span className="hidden sm:inline">Ian Sagabaen: Designer · Builder · Mentor</span>
+            </span>
           </Link>
-          <a
-            href="mailto:iansagabaen@gmail.com"
-            className="px-5 py-2 border border-amber-400/70 text-amber-400 text-xs font-bold rounded-full hover:bg-amber-400 hover:text-stone-950 transition-all duration-200"
-          >
-            Let's Talk
-          </a>
+          <div className="flex items-center gap-1 sm:gap-2 flex-shrink-0">
+            <SocialLinks placement="header" />
+            <a
+              href="mailto:iansagabaen@gmail.com"
+              className="whitespace-nowrap px-5 py-2 border border-amber-400/70 text-amber-400 text-xs font-bold rounded-full hover:bg-amber-400 hover:text-stone-950 transition-all duration-200"
+            >
+              Let's Talk
+            </a>
+          </div>
         </div>
       </nav>
 
@@ -357,21 +365,21 @@ export default function PodcastPage() {
                 </div>
               </a>
               <a
-                href="https://uxcoffeehours.com"
+                href={UX_COFFEE_HOURS.url}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="p-4 bg-stone-800/50 border border-stone-700/60 rounded-2xl hover:border-amber-400/40 transition-colors duration-300"
               >
                 <div className="flex items-center justify-between">
                   <div>
-                    <p className="text-sm font-semibold text-stone-100">UX Coffee Hours</p>
+                    <p className="text-sm font-semibold text-stone-100">{UX_COFFEE_HOURS.label}</p>
                     <p className="text-xs text-stone-400 mt-1">Mentorship sessions</p>
                   </div>
                   <ArrowUpRight size={16} className="text-amber-400" />
                 </div>
               </a>
               <a
-                href="https://www.linkedin.com/in/iansagabaen/"
+                href={LINKEDIN_URL}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="p-4 bg-stone-800/50 border border-stone-700/60 rounded-2xl hover:border-amber-400/40 transition-colors duration-300"
@@ -380,6 +388,20 @@ export default function PodcastPage() {
                   <div>
                     <p className="text-sm font-semibold text-stone-100">LinkedIn</p>
                     <p className="text-xs text-stone-400 mt-1">Connect with Ian</p>
+                  </div>
+                  <ArrowUpRight size={16} className="text-amber-400" />
+                </div>
+              </a>
+              <a
+                href={INSTAGRAM_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="p-4 bg-stone-800/50 border border-stone-700/60 rounded-2xl hover:border-amber-400/40 transition-colors duration-300"
+              >
+                <div className="flex items-center justify-between">
+                  <div>
+                    <p className="text-sm font-semibold text-stone-100">Instagram</p>
+                    <p className="text-xs text-stone-400 mt-1">Follow Ian</p>
                   </div>
                   <ArrowUpRight size={16} className="text-amber-400" />
                 </div>
@@ -395,6 +417,7 @@ export default function PodcastPage() {
           <p className="text-xs text-stone-600 font-medium uppercase tracking-widest">
             © {new Date().getFullYear()} Ian Sagabaen
           </p>
+          <SocialLinks placement="footer" className="gap-2" />
           <div className="flex gap-8">
             {['Designer', 'Founder', 'Mentor'].map((label) => (
               <span key={label} className="text-[10px] font-bold uppercase tracking-[0.2em] text-stone-700">

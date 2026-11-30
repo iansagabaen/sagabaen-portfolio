@@ -4,10 +4,12 @@ import { motion } from 'framer-motion';
 import {
   Mail,
   Linkedin,
+  Instagram,
   ArrowUpRight,
   GraduationCap,
   Quote
 } from 'lucide-react';
+import SocialLinks, { LINKEDIN_URL, INSTAGRAM_URL } from '../components/SocialLinks';
 
 // ─── Shared fade-in animation preset ───────────────────────────────────────
 const fadeUp = {
@@ -124,12 +126,12 @@ export default function HomePage() {
             : 'bg-transparent'
         }`}
       >
-        <div className="max-w-6xl mx-auto flex justify-between items-center">
+        <div className="max-w-6xl mx-auto flex justify-between items-center gap-3">
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ duration: 0.6 }}
-            className="flex items-center gap-3"
+            className="flex items-center gap-3 min-w-0"
           >
             <img
               src="/images/Generated Image June 29, 2026 - 12_09AM.png"
@@ -137,8 +139,11 @@ export default function HomePage() {
               className="w-8 h-8 flex-shrink-0"
               style={{ borderRadius: '50%', objectFit: 'cover' }}
             />
-            <div>
-              <span className="text-sm font-semibold tracking-tight text-stone-100 block">Ian Sagabaen: Designer · Builder · Mentor</span>
+            <div className="min-w-0 max-[359px]:hidden">
+              <span className="text-sm font-semibold tracking-tight text-stone-100 block truncate">
+                <span className="lg:hidden">Ian Sagabaen</span>
+                <span className="hidden lg:inline">Ian Sagabaen: Designer · Builder · Mentor</span>
+              </span>
             </div>
           </motion.div>
 
@@ -161,12 +166,15 @@ export default function HomePage() {
             ))}
           </div>
 
-          <a
-            href="mailto:iansagabaen@gmail.com"
-            className="px-5 py-2 border border-amber-400/70 text-amber-400 text-xs font-bold rounded-full hover:bg-amber-400 hover:text-stone-950 transition-all duration-200"
-          >
-            Let's Talk
-          </a>
+          <div className="flex items-center gap-1 sm:gap-2 flex-shrink-0">
+            <SocialLinks placement="header" />
+            <a
+              href="mailto:iansagabaen@gmail.com"
+              className="whitespace-nowrap px-5 py-2 border border-amber-400/70 text-amber-400 text-xs font-bold rounded-full hover:bg-amber-400 hover:text-stone-950 transition-all duration-200"
+            >
+              Let's Talk
+            </a>
+          </div>
         </div>
       </nav>
 
@@ -904,7 +912,7 @@ export default function HomePage() {
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <a
                     href="mailto:iansagabaen@gmail.com"
-                    className="flex items-center justify-between p-6 bg-stone-800/50 border border-stone-700/60 rounded-2xl hover:border-amber-400/40 hover:bg-stone-800/80 transition-all duration-200 group"
+                    className="sm:col-span-2 flex items-center justify-between p-6 bg-stone-800/50 border border-stone-700/60 rounded-2xl hover:border-amber-400/40 hover:bg-stone-800/80 transition-all duration-200 group"
                   >
                     <div className="flex items-center gap-4">
                       <Mail size={18} className="text-amber-400" />
@@ -913,7 +921,7 @@ export default function HomePage() {
                     <ArrowUpRight size={16} className="text-stone-500 group-hover:text-amber-400 transition-colors" />
                   </a>
                   <a
-                    href="https://www.linkedin.com/in/iansagabaen/"
+                    href={LINKEDIN_URL}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="flex items-center justify-between p-6 bg-stone-800/50 border border-stone-700/60 rounded-2xl hover:border-amber-400/40 hover:bg-stone-800/80 transition-all duration-200 group"
@@ -921,6 +929,18 @@ export default function HomePage() {
                     <div className="flex items-center gap-4">
                       <Linkedin size={18} className="text-amber-400" />
                       <span className="text-sm font-semibold text-stone-200">LinkedIn</span>
+                    </div>
+                    <ArrowUpRight size={16} className="text-stone-500 group-hover:text-amber-400 transition-colors" />
+                  </a>
+                  <a
+                    href={INSTAGRAM_URL}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex items-center justify-between p-6 bg-stone-800/50 border border-stone-700/60 rounded-2xl hover:border-amber-400/40 hover:bg-stone-800/80 transition-all duration-200 group"
+                  >
+                    <div className="flex items-center gap-4">
+                      <Instagram size={18} className="text-amber-400" />
+                      <span className="text-sm font-semibold text-stone-200">Instagram</span>
                     </div>
                     <ArrowUpRight size={16} className="text-stone-500 group-hover:text-amber-400 transition-colors" />
                   </a>
@@ -938,6 +958,7 @@ export default function HomePage() {
           <p className="text-xs text-stone-600 font-medium uppercase tracking-widest">
             © {new Date().getFullYear()} Ian Sagabaen
           </p>
+          <SocialLinks placement="footer" className="gap-2" />
           <div className="flex gap-8">
             {['Designer', 'Founder', 'Mentor'].map((label) => (
               <span key={label} className="text-[10px] font-bold uppercase tracking-[0.2em] text-stone-700">
