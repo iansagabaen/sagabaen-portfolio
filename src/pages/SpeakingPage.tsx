@@ -1,7 +1,9 @@
-import { useEffect } from 'react';
+import { useEffect, type ReactNode } from 'react';
 import { Link } from 'react-router-dom';
 import { motion, MotionConfig } from 'framer-motion';
-import { ArrowUpRight, Linkedin, Mail, Quote } from 'lucide-react';
+import { ArrowUpRight, Instagram, Linkedin, Mail, Quote } from 'lucide-react';
+import SocialLinks, { INSTAGRAM_URL, LINKEDIN_URL } from '../components/SocialLinks';
+import { CLUE_TRAIL_SUMMARY, PRODUCT_NAMES, UX_COFFEE_HOURS } from '../content/names';
 
 // ─── Shared animation presets (same as the other pages) ─────────────────────
 const fadeUp = {
@@ -22,7 +24,7 @@ const serif = { fontFamily: "'Cormorant Garamond', serif" };
 
 // Same contact route the rest of the site uses.
 const EMAIL_HREF = 'mailto:iansagabaen@gmail.com?subject=Speaking%20inquiry';
-const LINKEDIN_HREF = 'https://www.linkedin.com/in/iansagabaen/';
+const LINKEDIN_HREF = LINKEDIN_URL;
 
 // ─── Content ────────────────────────────────────────────────────────────────
 const talks = [
@@ -46,9 +48,23 @@ const talks = [
   }
 ];
 
+function UxCoffeeHoursLink() {
+  return (
+    <a
+      href={UX_COFFEE_HOURS.url}
+      target="_blank"
+      rel="noopener noreferrer"
+      className="text-amber-400 hover:text-amber-300 underline underline-offset-2"
+    >
+      {UX_COFFEE_HOURS.label}
+      <span className="sr-only"> (opens in a new tab)</span>
+    </a>
+  );
+}
+
 // Audience range, youngest to oldest. Audience-focused on purpose: no dates,
 // no named schools or events.
-const audiences = [
+const audiences: { level: string; focus: string; detail: ReactNode }[] = [
   {
     level: 'Elementary classrooms',
     focus: 'Hands-on art and design lessons',
@@ -70,8 +86,12 @@ const audiences = [
   {
     level: 'Early-career designers',
     focus: 'One-on-one career mentoring since 2020',
-    detail:
-      'Through ADPList and UX Coffee Hours I mentor aspiring and early-career designers on portfolios, interviews and career decisions. More than 30 mentees have left written recommendations.'
+    detail: (
+      <>
+        Through ADPList and <UxCoffeeHoursLink /> I mentor aspiring and early-career designers on portfolios,
+        interviews and career decisions. More than 30 mentees have left written recommendations.
+      </>
+    )
   }
 ];
 
@@ -204,17 +224,20 @@ export default function SpeakingPage() {
                 className="w-8 h-8 flex-shrink-0"
                 style={{ borderRadius: '50%', objectFit: 'cover' }}
               />
-              <span className="text-sm font-semibold tracking-tight text-stone-100 truncate">
+              <span className="text-sm font-semibold tracking-tight text-stone-100 truncate max-[359px]:hidden">
                 <span className="sm:hidden">Ian Sagabaen</span>
                 <span className="hidden sm:inline">Ian Sagabaen: Designer · Builder · Mentor</span>
               </span>
             </Link>
-            <a
-              href={EMAIL_HREF}
-              className="flex-shrink-0 px-5 py-2 border border-amber-400/70 text-amber-400 text-xs font-bold rounded-full hover:bg-amber-400 hover:text-stone-950 transition-all duration-200"
-            >
-              Let's Talk
-            </a>
+            <div className="flex items-center gap-1 sm:gap-2 flex-shrink-0">
+              <SocialLinks placement="header" />
+              <a
+                href={EMAIL_HREF}
+                className="whitespace-nowrap px-5 py-2 border border-amber-400/70 text-amber-400 text-xs font-bold rounded-full hover:bg-amber-400 hover:text-stone-950 transition-all duration-200"
+              >
+                Let's Talk
+              </a>
+            </div>
           </div>
         </nav>
 
@@ -231,7 +254,7 @@ export default function SpeakingPage() {
                 </Link>
               </motion.div>
 
-              <div className="grid grid-cols-1 lg:grid-cols-[1.4fr_1fr] gap-12 lg:gap-16 items-center">
+              <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-16 lg:items-end">
                 <motion.div
                   initial={{ opacity: 0, y: 32 }}
                   animate={{ opacity: 1, y: 0 }}
@@ -242,17 +265,24 @@ export default function SpeakingPage() {
                   </p>
                   <h1
                     id="speaking-title"
-                    className="text-5xl md:text-7xl font-light tracking-tight leading-[1.05] text-white mb-8"
+                    className="text-5xl md:text-7xl font-light tracking-tight leading-[1.05] text-white"
                     style={serif}
                   >
                     Talks that leave people with something to <span className="text-amber-400">use.</span>
                   </h1>
+                </motion.div>
+
+                <motion.div
+                  initial={{ opacity: 0, y: 32 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.9, delay: 0.1, ease: [0.25, 0.46, 0.45, 0.94] }}
+                >
                   <p className="text-lg md:text-xl text-stone-200 font-light leading-relaxed mb-6 max-w-2xl">
                     I speak with students, clubs and teams about design careers, how design really works, and
                     using AI in product work. Every session is practical: real examples, a hands-on activity where it fits,
                     and plenty of room for questions.
                   </p>
-                  <p className="text-base text-stone-300 leading-relaxed mb-10 max-w-2xl">
+                  <p className="text-base text-stone-300 leading-relaxed mb-8 max-w-2xl">
                     My audiences run from elementary classrooms to early-career designers: art lessons for young
                     kids, career talks for middle and high schoolers, workshops for university clubs, and
                     one-on-one mentoring for designers just starting out.
@@ -272,39 +302,59 @@ export default function SpeakingPage() {
                     </a>
                   </div>
                 </motion.div>
-
-                <motion.figure
-                  initial={{ opacity: 0, scale: 0.96 }}
-                  animate={{ opacity: 1, scale: 1 }}
-                  transition={{ duration: 1, delay: 0.2, ease: [0.25, 0.46, 0.45, 0.94] }}
-                  className="relative mx-auto w-full max-w-xs sm:max-w-sm lg:max-w-none"
-                >
-                  <div className="relative aspect-[4/5] overflow-hidden rounded-3xl border border-stone-700/60 bg-stone-800">
-                    <img
-                      src="/images/headshot-ian.jpg"
-                      alt="Portrait of Ian Sagabaen in a grey suit, smiling and looking to the side"
-                      className="w-full h-full object-cover object-top"
-                    />
-                  </div>
-                </motion.figure>
               </div>
+
+              {/* Landscape workshop photo, cropped so Ian and the slide stay in frame */}
+              <motion.figure
+                initial={{ opacity: 0, scale: 0.98 }}
+                animate={{ opacity: 1, scale: 1 }}
+                transition={{ duration: 1, delay: 0.2, ease: [0.25, 0.46, 0.45, 0.94] }}
+                className="mt-12 md:mt-16"
+              >
+                <div className="relative aspect-square sm:aspect-[3/2] lg:aspect-[16/9] overflow-hidden rounded-3xl border border-stone-700/60 bg-stone-800">
+                  <img
+                    src="/images/speaking-uc-davis-workshop.jpg"
+                    alt="Ian presenting a hands-on AI design sprint workshop to university students"
+                    width={1600}
+                    height={1067}
+                    className="w-full h-full object-cover"
+                    style={{ objectPosition: '62% 40%' }}
+                  />
+                </div>
+              </motion.figure>
             </div>
           </section>
 
           {/* Bio */}
           <section className="py-24 md:py-28 px-6" aria-labelledby="bio-title">
             <div className="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-[1fr_2fr] gap-0 lg:gap-16">
-              <SectionHeader id="bio-title" label="Speaker bio" title="About Ian" />
+              <div>
+                <SectionHeader id="bio-title" label="Speaker bio" title="About Ian" />
+                <motion.figure {...fadeUp} className="mb-12 lg:mb-0 w-full max-w-[240px] lg:max-w-[280px]">
+                  <div className="relative aspect-[4/5] overflow-hidden rounded-3xl border border-stone-700/60 bg-stone-800">
+                    <img
+                      src="/images/headshot-ian.jpg"
+                      alt="Portrait of Ian Sagabaen in a grey suit, smiling and looking to the side"
+                      width={747}
+                      height={1024}
+                      loading="lazy"
+                      className="w-full h-full object-cover object-top"
+                    />
+                  </div>
+                </motion.figure>
+              </div>
               <motion.div {...fadeUp} className="space-y-5 text-stone-300 leading-relaxed lg:pt-8">
                 <p className="text-lg text-stone-200">
                   Ian Sagabaen (rhymes with Lion) is an independent designer, founder and mentor based in the San
                   Francisco Bay Area. For more than 15 years he has designed products for enterprise teams and
-                  everyday people. He was formerly a UX Design Lead at Google, from 2018 to 2026, where he led
+                  everyday people. He was formerly a UX Design Lead at Google, from 2016 to 2026, where he led
                   UX strategy for enterprise systems across Workspace Security and Cloud. Today he builds small
-                  software products of his own, including Calendar Scout and Localemaps.
+                  software products of his own, including {PRODUCT_NAMES.calendarScout} and{' '}
+                  {PRODUCT_NAMES.clueTrail}, {CLUE_TRAIL_SUMMARY}.
                 </p>
                 <p>
-                  Since 2020 he has mentored aspiring designers around the world through ADPList and UX Coffee Hours,
+                  Since 2020 he has mentored aspiring designers around the world through ADPList and{' '}
+                  <UxCoffeeHoursLink />,
                   focusing on portfolios, interviews and career decisions. He speaks with audiences from elementary
                   classrooms to university product clubs about design careers, how design really works, and using
                   AI in product design.
@@ -315,7 +365,7 @@ export default function SpeakingPage() {
                   classrooms.
                 </p>
                 <p className="text-sm text-stone-400">
-                  Organizers are welcome to use this bio and the portrait above in event listings.
+                  Organizers are welcome to use this bio and headshot in event listings.
                 </p>
               </motion.div>
             </div>
@@ -450,7 +500,7 @@ export default function SpeakingPage() {
               <motion.div {...fadeUp} className="grid grid-cols-1 sm:grid-cols-2 gap-4 content-center">
                 <a
                   href={EMAIL_HREF}
-                  className="flex items-center justify-between p-6 bg-stone-800/50 border border-stone-700/60 rounded-2xl hover:border-amber-400/40 hover:bg-stone-800/80 transition-all duration-200 group"
+                  className="sm:col-span-2 flex items-center justify-between p-6 bg-stone-800/50 border border-stone-700/60 rounded-2xl hover:border-amber-400/40 hover:bg-stone-800/80 transition-all duration-200 group"
                 >
                   <span className="flex items-center gap-4">
                     <Mail size={18} className="text-amber-400" aria-hidden="true" />
@@ -472,6 +522,20 @@ export default function SpeakingPage() {
                   </span>
                   <ArrowUpRight size={16} className="text-stone-400 group-hover:text-amber-400 transition-colors" aria-hidden="true" />
                 </a>
+                <a
+                  href={INSTAGRAM_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-center justify-between p-6 bg-stone-800/50 border border-stone-700/60 rounded-2xl hover:border-amber-400/40 hover:bg-stone-800/80 transition-all duration-200 group"
+                >
+                  <span className="flex items-center gap-4">
+                    <Instagram size={18} className="text-amber-400" aria-hidden="true" />
+                    <span className="text-sm font-semibold text-stone-200">
+                      Instagram<span className="sr-only"> (opens in a new tab)</span>
+                    </span>
+                  </span>
+                  <ArrowUpRight size={16} className="text-stone-400 group-hover:text-amber-400 transition-colors" aria-hidden="true" />
+                </a>
               </motion.div>
             </div>
           </section>
@@ -483,6 +547,7 @@ export default function SpeakingPage() {
             <p className="text-xs text-stone-400 font-medium uppercase tracking-widest">
               © {new Date().getFullYear()} Ian Sagabaen
             </p>
+            <SocialLinks placement="footer" className="gap-2" />
             <Link
               to="/"
               className="text-xs font-semibold uppercase tracking-widest text-stone-300 hover:text-amber-400 transition-colors"
