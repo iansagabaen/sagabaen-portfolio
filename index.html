@@ -10,6 +10,17 @@
     <title>Ian Sagabaen — Founder, Designer, Mentor</title>
   </head>
   <body>
+    <!--
+      Netlify Forms detection copy of the React contact form (src/components/ContactForm.tsx).
+      Netlify only sees static HTML at deploy time, so this hidden form registers the
+      "contact" form and its fields. Keep the field names in sync with the component.
+    -->
+    <form name="contact" data-netlify="true" netlify-honeypot="bot-field" hidden>
+      <input type="text" name="name" />
+      <input type="email" name="email" />
+      <textarea name="message"></textarea>
+      <input type="text" name="bot-field" />
+    </form>
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>

@@ -11,6 +11,7 @@ import {
 } from 'lucide-react';
 import SocialLinks, { LINKEDIN_URL, INSTAGRAM_URL } from '../components/SocialLinks';
 import EmailAddress, { CONTACT_EMAIL, CONTACT_MAILTO } from '../components/EmailAddress';
+import ContactForm from '../components/ContactForm';
 import { CLUE_TRAIL_SUMMARY, PRODUCT_NAMES, UX_COFFEE_HOURS } from '../content/names';
 
 // ─── Shared fade-in animation preset ───────────────────────────────────────
@@ -981,6 +982,9 @@ export default function HomePage() {
                     </div>
                     <ArrowUpRight size={16} className="text-stone-500 group-hover:text-amber-400 transition-colors" />
                   </a>
+                </div>
+                <div className="pt-4">
+                  <ContactForm />
                 </div>
               </motion.div>
             </div>
