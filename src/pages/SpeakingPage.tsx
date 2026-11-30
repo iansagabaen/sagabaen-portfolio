@@ -231,7 +231,7 @@ export default function SpeakingPage() {
                 </Link>
               </motion.div>
 
-              <div className="grid grid-cols-1 lg:grid-cols-[1.4fr_1fr] gap-12 lg:gap-16 items-center">
+              <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-16 lg:items-end">
                 <motion.div
                   initial={{ opacity: 0, y: 32 }}
                   animate={{ opacity: 1, y: 0 }}
@@ -242,17 +242,24 @@ export default function SpeakingPage() {
                   </p>
                   <h1
                     id="speaking-title"
-                    className="text-5xl md:text-7xl font-light tracking-tight leading-[1.05] text-white mb-8"
+                    className="text-5xl md:text-7xl font-light tracking-tight leading-[1.05] text-white"
                     style={serif}
                   >
                     Talks that leave people with something to <span className="text-amber-400">use.</span>
                   </h1>
+                </motion.div>
+
+                <motion.div
+                  initial={{ opacity: 0, y: 32 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.9, delay: 0.1, ease: [0.25, 0.46, 0.45, 0.94] }}
+                >
                   <p className="text-lg md:text-xl text-stone-200 font-light leading-relaxed mb-6 max-w-2xl">
                     I speak with students, clubs and teams about design careers, how design really works, and
                     using AI in product work. Every session is practical: real examples, a hands-on activity where it fits,
                     and plenty of room for questions.
                   </p>
-                  <p className="text-base text-stone-300 leading-relaxed mb-10 max-w-2xl">
+                  <p className="text-base text-stone-300 leading-relaxed mb-8 max-w-2xl">
                     My audiences run from elementary classrooms to early-career designers: art lessons for young
                     kids, career talks for middle and high schoolers, workshops for university clubs, and
                     one-on-one mentoring for designers just starting out.
@@ -272,34 +279,52 @@ export default function SpeakingPage() {
                     </a>
                   </div>
                 </motion.div>
-
-                <motion.figure
-                  initial={{ opacity: 0, scale: 0.96 }}
-                  animate={{ opacity: 1, scale: 1 }}
-                  transition={{ duration: 1, delay: 0.2, ease: [0.25, 0.46, 0.45, 0.94] }}
-                  className="relative mx-auto w-full max-w-xs sm:max-w-sm lg:max-w-none"
-                >
-                  <div className="relative aspect-[4/5] overflow-hidden rounded-3xl border border-stone-700/60 bg-stone-800">
-                    <img
-                      src="/images/headshot-ian.jpg"
-                      alt="Portrait of Ian Sagabaen in a grey suit, smiling and looking to the side"
-                      className="w-full h-full object-cover object-top"
-                    />
-                  </div>
-                </motion.figure>
               </div>
+
+              {/* Landscape workshop photo, cropped so Ian and the slide stay in frame */}
+              <motion.figure
+                initial={{ opacity: 0, scale: 0.98 }}
+                animate={{ opacity: 1, scale: 1 }}
+                transition={{ duration: 1, delay: 0.2, ease: [0.25, 0.46, 0.45, 0.94] }}
+                className="mt-12 md:mt-16"
+              >
+                <div className="relative aspect-square sm:aspect-[3/2] lg:aspect-[16/9] overflow-hidden rounded-3xl border border-stone-700/60 bg-stone-800">
+                  <img
+                    src="/images/speaking-uc-davis-workshop.jpg"
+                    alt="Ian presenting a hands-on AI design sprint workshop to university students"
+                    width={1600}
+                    height={1067}
+                    className="w-full h-full object-cover"
+                    style={{ objectPosition: '62% 40%' }}
+                  />
+                </div>
+              </motion.figure>
             </div>
           </section>
 
           {/* Bio */}
           <section className="py-24 md:py-28 px-6" aria-labelledby="bio-title">
             <div className="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-[1fr_2fr] gap-0 lg:gap-16">
-              <SectionHeader id="bio-title" label="Speaker bio" title="About Ian" />
+              <div>
+                <SectionHeader id="bio-title" label="Speaker bio" title="About Ian" />
+                <motion.figure {...fadeUp} className="mb-12 lg:mb-0 w-full max-w-[240px] lg:max-w-[280px]">
+                  <div className="relative aspect-[4/5] overflow-hidden rounded-3xl border border-stone-700/60 bg-stone-800">
+                    <img
+                      src="/images/headshot-ian.jpg"
+                      alt="Portrait of Ian Sagabaen in a grey suit, smiling and looking to the side"
+                      width={747}
+                      height={1024}
+                      loading="lazy"
+                      className="w-full h-full object-cover object-top"
+                    />
+                  </div>
+                </motion.figure>
+              </div>
               <motion.div {...fadeUp} className="space-y-5 text-stone-300 leading-relaxed lg:pt-8">
                 <p className="text-lg text-stone-200">
                   Ian Sagabaen (rhymes with Lion) is an independent designer, founder and mentor based in the San
                   Francisco Bay Area. For more than 15 years he has designed products for enterprise teams and
-                  everyday people. He was formerly a UX Design Lead at Google, from 2018 to 2026, where he led
+                  everyday people. He was formerly a UX Design Lead at Google, from 2016 to 2026, where he led
                   UX strategy for enterprise systems across Workspace Security and Cloud. Today he builds small
                   software products of his own, including Calendar Scout and Localemaps.
                 </p>
@@ -315,7 +340,7 @@ export default function SpeakingPage() {
                   classrooms.
                 </p>
                 <p className="text-sm text-stone-400">
-                  Organizers are welcome to use this bio and the portrait above in event listings.
+                  Organizers are welcome to use this bio and headshot in event listings.
                 </p>
               </motion.div>
             </div>
