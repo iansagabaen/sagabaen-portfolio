@@ -10,6 +10,7 @@ import {
   Quote
 } from 'lucide-react';
 import SocialLinks, { LINKEDIN_URL, INSTAGRAM_URL } from '../components/SocialLinks';
+import { CLUE_TRAIL_SUMMARY, PRODUCT_NAMES, UX_COFFEE_HOURS } from '../content/names';
 
 // ─── Shared fade-in animation preset ───────────────────────────────────────
 const fadeUp = {
@@ -25,6 +26,18 @@ const fadeIn = {
   viewport: { once: true },
   transition: { duration: 0.7 }
 };
+
+// ─── uxcoffeehours.com mentoring link ────────────────────────────────────────
+const UxCoffeeHoursLink = () => (
+  <a
+    href={UX_COFFEE_HOURS.url}
+    target="_blank"
+    rel="noopener noreferrer"
+    className="text-amber-400 hover:text-amber-300 transition-colors underline underline-offset-2"
+  >
+    {UX_COFFEE_HOURS.label}
+  </a>
+);
 
 // ─── Section label + heading ────────────────────────────────────────────────
 const SectionHeader = ({ label, title }: { label: string; title: string }) => (
@@ -211,7 +224,7 @@ export default function HomePage() {
               </p>
 
               <p className="text-base text-stone-200 leading-relaxed mb-8">
-                From 2016 to 2026 I was a UX Design Lead at Google, leading UX strategy for enterprise systems across Workspace Security and Cloud. The biggest lesson from those years: complexity usually isn't necessary, it's just inherited. Today I bring that lesson to my own products, like Calendar Scout, Localemaps and Clue Trail, and to the people I teach and mentor.
+                From 2016 to 2026 I was a UX Design Lead at Google, leading UX strategy for enterprise systems across Workspace Security and Cloud. The biggest lesson from those years: complexity usually isn't necessary, it's just inherited. Today I bring that lesson to my own products, like {PRODUCT_NAMES.calendarScout} and {PRODUCT_NAMES.clueTrail}, {CLUE_TRAIL_SUMMARY}, and to the people I teach and mentor.
               </p>
 
               <p className="text-base text-stone-200 leading-relaxed mb-14">
@@ -510,7 +523,7 @@ export default function HomePage() {
               <span className="text-[10px] uppercase tracking-[0.2em] text-amber-400/70 font-semibold block mb-4">
                 Family Play · Working Name
               </span>
-              <h3 className="text-2xl font-medium text-stone-100 mb-6">Clue Trail</h3>
+              <h3 className="text-2xl font-medium text-stone-100 mb-6">{PRODUCT_NAMES.clueTrail}</h3>
               <div className="space-y-4 text-stone-400 leading-relaxed text-sm">
                 <p>
                   A home scavenger hunt generator for parents. You answer five quick steps (who's hunting and how old they are, a theme, safe hiding spots around the house, and the finale), and it prints a ready-to-run pack: a hidden setup sheet for the grown-up, an answer key, and clue cards to cut out.
@@ -535,7 +548,7 @@ export default function HomePage() {
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-2 px-4 py-2 bg-amber-400 text-stone-950 text-sm font-semibold rounded-lg hover:bg-amber-300 transition-colors"
               >
-                Try Clue Trail <ArrowUpRight size={14} />
+                Try {PRODUCT_NAMES.clueTrail} <ArrowUpRight size={14} />
               </a>
             </motion.div>
           </div>
@@ -548,7 +561,7 @@ export default function HomePage() {
               The common thread
             </p>
             <p className="text-stone-300 leading-relaxed">
-              Every project here started because I was frustrated with something. Calendar Scout, Localemaps, Clue Trail, and my years at Google before them, all came from a real problem I couldn't solve any other way. That constraint has shaped everything I build. It forces you to think like a skeptic instead of an optimist. It's the only way I know to ship things that actually work.
+              Every project here started because I was frustrated with something. Calendar Scout, Localemaps, {PRODUCT_NAMES.clueTrail}, and my years at Google before them, all came from a real problem I couldn't solve any other way. That constraint has shaped everything I build. It forces you to think like a skeptic instead of an optimist. It's the only way I know to ship things that actually work.
             </p>
           </motion.div>
         </div>
@@ -607,7 +620,7 @@ export default function HomePage() {
                   >
                     ADPList
                   </a>{' '}
-                  and UX Coffee Hours since 2020, and through internal programs during my Google years. The common thread is that most people don't need more information. They need someone to help them figure out what they already know and what question to ask next.
+                  and <UxCoffeeHoursLink /> since 2020, and through internal programs during my Google years. The common thread is that most people don't need more information. They need someone to help them figure out what they already know and what question to ask next.
                 </p>
                 <p>
                   Some of this work has grown into something more structured. Through{' '}
@@ -685,7 +698,7 @@ export default function HomePage() {
                 Design Mentorship
               </h4>
               <p className="text-sm text-stone-300 leading-relaxed">
-                Working with emerging designers through ADPList and UX Coffee Hours, and earlier through Google programs. Focus on career decisions, not just craft.
+                Working with emerging designers through ADPList and <UxCoffeeHoursLink />, and earlier through Google programs. Focus on career decisions, not just craft.
               </p>
             </motion.div>
 
