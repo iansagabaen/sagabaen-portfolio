@@ -147,6 +147,7 @@ export default function HomePage() {
               { label: 'Work', href: '#work' },
               { label: 'Building', href: '#building' },
               { label: 'Teaching', href: '#teaching' },
+              { label: 'Speaking', href: '/speaking' },
               { label: 'Testimonials', href: '#testimonials' },
               { label: 'Contact', href: '#contact' }
             ].map((item) => (
