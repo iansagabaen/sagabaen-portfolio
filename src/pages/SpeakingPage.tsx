@@ -46,42 +46,32 @@ const talks = [
   }
 ];
 
-const engagements = [
+// Audience range, youngest to oldest. Audience-focused on purpose: no dates,
+// no named schools or events.
+const audiences = [
   {
-    when: 'Dec 2026',
-    where: 'UC Davis',
-    what: 'Guest judge.',
-    upcoming: true
+    level: 'Elementary classrooms',
+    focus: 'Hands-on art and design lessons',
+    detail:
+      'As a volunteer art docent, I lead hands-on art lessons in elementary classrooms, adapted for each grade. Kids are the toughest and most honest audience there is: if an idea doesn’t land, you know right away.'
   },
   {
-    when: 'Nov 2026',
-    where: 'UC Davis Product Space',
-    what: '“Product Design for Product Leaders in the Age of AI”, a co-led workshop: design fundamentals and process, then a hands-on AI design sprint for student product teams.'
+    level: 'Middle and high school',
+    focus: 'Career talks and career days',
+    detail:
+      'Career presentations on design as a career: what designers actually do all day, how art-class skills turn into creative jobs, and a live activity so students try the work themselves. One teacher invited me back to speak to the architecture class.'
   },
   {
-    when: 'Oct 2026',
-    where: 'A local middle school STEM career day',
-    what: '“Designers Don’t Guess” for 7th graders: what a UX designer does, with a live usability study run with the whole class.'
+    level: 'University',
+    focus: 'Workshops and talks for student clubs',
+    detail:
+      'Workshops and talks for student product and design clubs, including a hands-on product design workshop I co-led at the University of California, Davis. I’ve also hosted campus visits for university Human Factors student groups.'
   },
   {
-    when: 'Sep 2026',
-    where: 'A local middle school art program',
-    what: '“The Habit That Becomes a Career” for two art classes: how art-class skills show up in creative careers, with a short design-critique activity. Invited back to speak to the architecture class.'
-  },
-  {
-    when: '2024 – now',
-    where: 'Elementary school art docent',
-    what: 'Interactive art lessons in elementary classrooms, about every two weeks.'
-  },
-  {
-    when: '2020 – now',
-    where: 'ADPList',
-    what: 'Volunteer mentor for aspiring and early-career UX designers worldwide: 1:1 sessions, portfolio and resume reviews, career advice.'
-  },
-  {
-    when: '2020 – 2023',
-    where: 'UX Coffee Hours',
-    what: 'Free one-hour virtual coffee chats with aspiring UX designers. More than 30 mentees have left written recommendations.'
+    level: 'Early-career designers',
+    focus: 'One-on-one career mentoring since 2020',
+    detail:
+      'Through ADPList and UX Coffee Hours I mentor aspiring and early-career designers on portfolios, interviews and career decisions. More than 30 mentees have left written recommendations.'
   }
 ];
 
@@ -138,6 +128,24 @@ const quotes = [
       'I really appreciate his honesty and willingness to share his own stories and insights. It is very helpful and gives me lots of confidence.',
     name: 'Yue Z.',
     role: 'Associate, Senior Planner, WHA'
+  },
+  {
+    quote:
+      'His positivity and willingness to share with the community - students who aspire to become future Googlers - means so much to me personally.',
+    name: 'Aubrey C.',
+    role: 'Program Manager, Santa Clara County Office of Education'
+  },
+  {
+    quote:
+      'Ian took the time to share his story and give us honest, helpful advice about working in the field.',
+    name: 'Constanza S.',
+    role: 'Human Factors Engineer Co-Op, General Dynamics Land Systems'
+  },
+  {
+    quote:
+      'Ian is also a great source of inspiration and knowledge in the field of UX, and throughout the tour was incorporating those elements to keep us entertained and actively engaged!',
+    name: 'Abdullah R.',
+    role: 'Human Factors graduate group, campus tour guest'
   }
 ];
 
@@ -245,8 +253,9 @@ export default function SpeakingPage() {
                     and plenty of room for questions.
                   </p>
                   <p className="text-base text-stone-300 leading-relaxed mb-10 max-w-2xl">
-                    I've mentored designers since 2020, and I've spoken to audiences from middle school
-                    classrooms to university product clubs.
+                    My audiences run from elementary classrooms to early-career designers: art lessons for young
+                    kids, career talks for middle and high schoolers, workshops for university clubs, and
+                    one-on-one mentoring for designers just starting out.
                   </p>
                   <div className="flex flex-wrap gap-4">
                     <a
@@ -288,16 +297,17 @@ export default function SpeakingPage() {
               <SectionHeader id="bio-title" label="Speaker bio" title="About Ian" />
               <motion.div {...fadeUp} className="space-y-5 text-stone-300 leading-relaxed lg:pt-8">
                 <p className="text-lg text-stone-200">
-                  Ian Sagabaen (rhymes with Lion) is a UX designer, founder and mentor based in the San Francisco
-                  Bay Area. For more than 15 years he has designed products for enterprise teams and everyday
-                  people, and he builds small software products of his own, including Calendar Scout and
-                  Localemaps.
+                  Ian Sagabaen (rhymes with Lion) is an independent designer, founder and mentor based in the San
+                  Francisco Bay Area. For more than 15 years he has designed products for enterprise teams and
+                  everyday people. He was formerly a UX Design Lead at Google, from 2018 to 2026, where he led
+                  UX strategy for enterprise systems across Workspace Security and Cloud. Today he builds small
+                  software products of his own, including Calendar Scout and Localemaps.
                 </p>
                 <p>
                   Since 2020 he has mentored aspiring designers around the world through ADPList and UX Coffee Hours,
-                  focusing on portfolios, interviews and career decisions. He speaks with students from middle
-                  school to university about design careers, how design really works, and using AI in product
-                  design.
+                  focusing on portfolios, interviews and career decisions. He speaks with audiences from elementary
+                  classrooms to university product clubs about design careers, how design really works, and using
+                  AI in product design.
                 </p>
                 <p>
                   Ian studied graphic design at San Jose State University and spent a formative year in Japan
@@ -339,29 +349,35 @@ export default function SpeakingPage() {
             </div>
           </section>
 
-          {/* Past and upcoming */}
-          <section className="py-24 md:py-28 px-6" aria-labelledby="past-title">
+          {/* Audience range */}
+          <section className="py-24 md:py-28 px-6" aria-labelledby="audiences-title">
             <div className="max-w-6xl mx-auto">
-              <SectionHeader id="past-title" label="Track record" title="Where I've spoken and mentored" />
-              <ol className="border-t border-stone-800">
-                {engagements.map((e) => (
+              <SectionHeader id="audiences-title" label="Track record" title="Who I speak with" />
+              <motion.p {...fadeUp} className="-mt-6 mb-10 text-stone-300 leading-relaxed max-w-3xl">
+                From the youngest learners to designers starting their careers, I adapt the same practice to
+                whoever is in the room.
+              </motion.p>
+              <ol className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6" aria-label="Audiences, youngest to oldest">
+                {audiences.map((a, i) => (
                   <motion.li
-                    key={e.where + e.when}
+                    key={a.level}
                     {...fadeUp}
-                    className="grid grid-cols-1 md:grid-cols-[180px_1fr] gap-2 md:gap-8 py-8 border-b border-stone-800"
+                    transition={{ delay: i * 0.08, duration: 0.6 }}
+                    className="relative p-8 bg-stone-800/50 border border-stone-700/60 rounded-3xl flex flex-col gap-3"
                   >
-                    <div className="flex md:flex-col items-center md:items-start gap-3 md:gap-2">
-                      <span className="text-sm font-medium text-stone-400">{e.when}</span>
-                      {e.upcoming && (
-                        <span className="px-2.5 py-0.5 bg-amber-400/10 text-amber-400 text-[11px] font-bold uppercase tracking-wider rounded-full border border-amber-400/30">
-                          Upcoming
-                        </span>
-                      )}
+                    <div className="flex items-center gap-3 mb-2">
+                      <span
+                        className="text-4xl font-light text-amber-400 leading-none"
+                        style={serif}
+                        aria-hidden="true"
+                      >
+                        {String(i + 1).padStart(2, '0')}
+                      </span>
+                      <span className="h-px flex-grow bg-gradient-to-r from-amber-400/50 to-transparent" aria-hidden="true" />
                     </div>
-                    <div>
-                      <h3 className="text-xl font-medium text-stone-100 mb-2">{e.where}</h3>
-                      <p className="text-stone-300 leading-relaxed max-w-3xl">{e.what}</p>
-                    </div>
+                    <h3 className="text-2xl font-medium text-stone-100">{a.level}</h3>
+                    <p className="text-[11px] uppercase tracking-[0.2em] text-amber-400 font-semibold">{a.focus}</p>
+                    <p className="text-stone-300 leading-relaxed text-sm">{a.detail}</p>
                   </motion.li>
                 ))}
               </ol>
