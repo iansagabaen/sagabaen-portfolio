@@ -194,7 +194,7 @@ export default function HomePage() {
               </div>
 
               <h2 className="text-3xl md:text-4xl font-light tracking-tight leading-[1.1] mb-10 text-white" style={{ fontFamily: "'Cormorant Garamond', serif" }}>
-                Eight years simplifying enterprise systems at Google. Now I'm{' '}
+                Ten years simplifying enterprise systems at Google. Now I'm{' '}
                 <span className="text-amber-400">building my own.</span>
               </h2>
 
@@ -203,7 +203,7 @@ export default function HomePage() {
               </p>
 
               <p className="text-base text-stone-200 leading-relaxed mb-8">
-                From 2018 to 2026 I was a UX Design Lead at Google, leading UX strategy for enterprise systems across Workspace Security and Cloud. The biggest lesson from those years: complexity usually isn't necessary, it's just inherited. Today I bring that lesson to my own products, like Calendar Scout, Localemaps and Clue Trail, and to the people I teach and mentor.
+                From 2016 to 2026 I was a UX Design Lead at Google, leading UX strategy for enterprise systems across Workspace Security and Cloud. The biggest lesson from those years: complexity usually isn't necessary, it's just inherited. Today I bring that lesson to my own products, like Calendar Scout, Localemaps and Clue Trail, and to the people I teach and mentor.
               </p>
 
               <p className="text-base text-stone-200 leading-relaxed mb-14">
@@ -863,10 +863,10 @@ export default function HomePage() {
 
           <div>
             <ExperienceItem
-              period="2018 - 2026"
+              period="2016 - 2026"
               company="Formerly at Google"
               role="UX Design Lead"
-              description="Led UX strategy for systems serving 30M+ enterprise users across Workspace Security and Cloud. Shaped design patterns adopted across 40+ product teams, standardizing the approach to complex admin workflows. Worked on everything from security dashboards handling thousands of configurations to AI-driven support systems, to customer migrations. Eight years of this has taught me one consistent thing: complexity usually isn't necessary, it's just inherited."
+              description="Led UX strategy for systems serving 30M+ enterprise users across Workspace Security and Cloud. Shaped design patterns adopted across 40+ product teams, standardizing the approach to complex admin workflows. Worked on everything from security dashboards handling thousands of configurations to AI-driven support systems, to customer migrations. Ten years of this has taught me one consistent thing: complexity usually isn't necessary, it's just inherited."
             />
             <ExperienceItem
               period="2015 - 2016"
