@@ -144,11 +144,11 @@ export default function HomePage() {
 
           <div className="hidden md:flex items-center gap-8">
             {[
-              { label: 'Work', href: '#work' },
               { label: 'Building', href: '#building' },
               { label: 'Teaching', href: '#teaching' },
               { label: 'Speaking', href: '/speaking' },
               { label: 'Testimonials', href: '#testimonials' },
+              { label: 'Experience', href: '#journey' },
               { label: 'Contact', href: '#contact' }
             ].map((item) => (
               <a
@@ -193,65 +193,36 @@ export default function HomePage() {
                 </p>
               </div>
 
-              {showGoogleWork ? (
-                <>
-                  <h2 className="text-3xl md:text-4xl font-light tracking-tight leading-[1.1] mb-10 text-white" style={{ fontFamily: "'Cormorant Garamond', serif" }}>
-                    I've spent the last decade at Google learning how to simplify{' '}
-                    <span className="text-amber-400">enterprise chaos.</span>
-                  </h2>
+              <h2 className="text-3xl md:text-4xl font-light tracking-tight leading-[1.1] mb-10 text-white" style={{ fontFamily: "'Cormorant Garamond', serif" }}>
+                Eight years simplifying enterprise systems at Google. Now I'm{' '}
+                <span className="text-amber-400">building my own.</span>
+              </h2>
 
-                  <p className="text-xl text-stone-100 font-light leading-relaxed mb-4">
-                    Along the way, I made a choice: keep climbing at the company, or step sideways into building and teaching. I chose both.
-                  </p>
+              <p className="text-xl text-stone-100 font-light leading-relaxed mb-4">
+                I'm an independent designer, founder and mentor. I build small products from scratch, mentor designers through difficult decisions, and teach creative thinking to people just starting out.
+              </p>
 
-                  <p className="text-base text-stone-200 leading-relaxed mb-8">
-                    At Google, I lead UX on systems that touch tens of millions of people. But the work that actually sustains me is the other side: building products from scratch, mentoring designers through the hardest decisions, teaching art to kids who remind me why clarity matters. They're not separate careers, just the same practice applied at different scales.
-                  </p>
+              <p className="text-base text-stone-200 leading-relaxed mb-8">
+                From 2018 to 2026 I was a UX Design Lead at Google, leading UX strategy for enterprise systems across Workspace Security and Cloud. The biggest lesson from those years: complexity usually isn't necessary, it's just inherited. Today I bring that lesson to my own products, like Calendar Scout, Localemaps and Clue Trail, and to the people I teach and mentor.
+              </p>
 
-                  <p className="text-base text-stone-200 leading-relaxed mb-8">
-                    What keeps me going is understanding genuinely hard problems and sharing what I learn as broadly as I can. That looks like enterprise work some days, a side project the next, a conversation about creative risk with someone just starting out. I'm comfortable with that stretch because the underlying thing (the actual work of design) is the same in all of it.
-                  </p>
-
-                  <p className="text-base text-stone-200 leading-relaxed mb-14">
-                    I also speak at conferences, universities, and workshops on design thinking, AI strategy, and UX mentorship. I've lectured through{' '}
-                    <a
-                      href="https://buildyourfuture.withgoogle.com/programs/tech-exchange"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="text-amber-400 hover:text-amber-300 transition-colors underline underline-offset-2"
-                    >
-                      Google Tech Exchange
-                    </a>
-                    , led design sprints for cross-functional teams, and hosted campus tours for hundreds of UX practitioners. If you're looking for a speaker who's still in the work, not just talking about it, I'm available.
-                  </p>
-                </>
-              ) : (
-                <>
-                  <h2 className="text-3xl md:text-4xl font-light tracking-tight leading-[1.1] mb-10 text-white" style={{ fontFamily: "'Cormorant Garamond', serif" }}>
-                    I design systems that solve{' '}
-                    <span className="text-amber-400">genuinely hard problems.</span>
-                  </h2>
-
-                  <p className="text-xl text-stone-100 font-light leading-relaxed mb-4">
-                    I build products from scratch, mentor designers through difficult decisions, and teach creative thinking to people just starting out.
-                  </p>
-
-                  <p className="text-base text-stone-200 leading-relaxed mb-8">
-                    What keeps me going is understanding genuinely hard problems and sharing what I learn as broadly as I can. That looks like side projects some days, consulting the next, a conversation about creative risk with someone building their first thing. I'm comfortable with that stretch because the underlying thing (the actual work of design) is the same in all of it.
-                  </p>
-
-                  <p className="text-base text-stone-200 leading-relaxed mb-14">
-                    I speak at conferences, universities, and workshops on design thinking, AI strategy, and UX mentorship. If you're looking for a designer who's still in the work, not just talking about it, I'm available.
-                  </p>
-                </>
-              )}
+              <p className="text-base text-stone-200 leading-relaxed mb-14">
+                I also speak with audiences from elementary classrooms to early-career designers: career talks for students, workshops for university clubs, and one-on-one mentoring. If you're looking for a designer who's still in the work, not just talking about it,{' '}
+                <Link
+                  to="/speaking"
+                  className="text-amber-400 hover:text-amber-300 transition-colors underline underline-offset-2"
+                >
+                  see my speaking page
+                </Link>
+                .
+              </p>
 
               <div className="flex flex-wrap gap-4">
                 <a
-                  href="#work"
+                  href="#building"
                   className="px-6 py-3 bg-amber-400 text-stone-950 text-sm font-bold rounded-full hover:bg-amber-300 transition-colors duration-200"
                 >
-                  See my work
+                  See what I'm building
                 </a>
                 <a
                   href="#contact"
@@ -345,7 +316,7 @@ export default function HomePage() {
           {/* Other work items */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             <StoryCard
-              eyebrow="Security · 2024–Present"
+              eyebrow="Security · 2024–2026"
               title="Zero Trust Admin Experience"
               body="Designed the UX strategy for Private Service Connect, which lets enterprise admins configure network security without needing a networking degree. The challenge was making 30M+ user configurations feel legible when the underlying concepts are genuinely complex."
               tags={['Security', 'Architecture', 'Admin UX']}
@@ -388,7 +359,7 @@ export default function HomePage() {
       {/* ── What I'm Building ── */}
       <section id="building" className="py-32 px-6">
         <div className="max-w-6xl mx-auto">
-          <SectionHeader label="Side Projects" title="What I'm building" />
+          <SectionHeader label="Independent Work" title="What I'm building" />
 
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-12">
             {/* Calendar Scout */}
@@ -521,6 +492,44 @@ export default function HomePage() {
                 Visit Greatest Sign Maker <ArrowUpRight size={14} />
               </a>
             </motion.div>
+
+            {/* Clue Trail */}
+            <motion.div
+              {...fadeUp}
+              transition={{ delay: 0.3, duration: 0.6 }}
+              className="p-10 bg-stone-800/50 border border-stone-700/60 rounded-3xl hover:border-amber-400/30 transition-colors duration-400"
+            >
+              <span className="text-[10px] uppercase tracking-[0.2em] text-amber-400/70 font-semibold block mb-4">
+                Family Play · Working Name
+              </span>
+              <h3 className="text-2xl font-medium text-stone-100 mb-6">Clue Trail</h3>
+              <div className="space-y-4 text-stone-400 leading-relaxed text-sm">
+                <p>
+                  A home scavenger hunt generator for parents. You answer five quick steps (who's hunting and how old they are, a theme, safe hiding spots around the house, and the finale), and it prints a ready-to-run pack: a hidden setup sheet for the grown-up, an answer key, and clue cards to cut out.
+                </p>
+                <p>
+                  The design challenge is age. A clue that delights a nine-year-old stumps a four-year-old, so clues follow each child's age: read-aloud picture clues for the youngest, rhyming riddles in the middle, and riddles with code puzzles for older kids. It's free, needs no account, and stores nothing.
+                </p>
+              </div>
+              <div className="flex flex-wrap gap-2 mt-8 mb-6">
+                {['Print Design', 'Age-Adaptive Content', 'Family UX'].map((tag) => (
+                  <span
+                    key={tag}
+                    className="px-3 py-1 bg-stone-900/60 text-stone-400 text-[10px] font-semibold rounded-full uppercase tracking-wider border border-stone-700/50"
+                  >
+                    {tag}
+                  </span>
+                ))}
+              </div>
+              <a
+                href="https://clue-trail-hunt.netlify.app"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 px-4 py-2 bg-amber-400 text-stone-950 text-sm font-semibold rounded-lg hover:bg-amber-300 transition-colors"
+              >
+                Try Clue Trail <ArrowUpRight size={14} />
+              </a>
+            </motion.div>
           </div>
 
           <motion.div
@@ -531,7 +540,7 @@ export default function HomePage() {
               The common thread
             </p>
             <p className="text-stone-300 leading-relaxed">
-              Every project here started because I was frustrated with something. Calendar Scout, Localemaps, my work at Google all came from a real problem I couldn't solve any other way. That constraint has shaped everything I build. It forces you to think like a skeptic instead of an optimist. It's the only way I know to ship things that actually work.
+              Every project here started because I was frustrated with something. Calendar Scout, Localemaps, Clue Trail, and my years at Google before them, all came from a real problem I couldn't solve any other way. That constraint has shaped everything I build. It forces you to think like a skeptic instead of an optimist. It's the only way I know to ship things that actually work.
             </p>
           </motion.div>
         </div>
@@ -590,7 +599,7 @@ export default function HomePage() {
                   >
                     ADPList
                   </a>{' '}
-                  and internal Google programs, and the common thread is that most people don't need more information. They need someone to help them figure out what they already know and what question to ask next.
+                  and UX Coffee Hours since 2020, and through internal programs during my Google years. The common thread is that most people don't need more information. They need someone to help them figure out what they already know and what question to ask next.
                 </p>
                 <p>
                   Some of this work has grown into something more structured. Through{' '}
@@ -668,7 +677,7 @@ export default function HomePage() {
                 Design Mentorship
               </h4>
               <p className="text-sm text-stone-300 leading-relaxed">
-                Working with emerging designers through ADPList and Google programs. Focus on career decisions, not just craft.
+                Working with emerging designers through ADPList and UX Coffee Hours, and earlier through Google programs. Focus on career decisions, not just craft.
               </p>
             </motion.div>
 
@@ -780,39 +789,39 @@ export default function HomePage() {
       {/* ── Testimonials ── */}
       <section id="testimonials" className="py-32 px-6">
         <div className="max-w-6xl mx-auto">
-          <SectionHeader label="What People Say" title="From the people I've worked with" />
+          <SectionHeader label="What People Say" title="From the people I've mentored" />
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {[
               {
-                quote: "Ian has a rare gift for asking the question that reframes everything. He doesn't just give you an answer; he helps you see the problem differently. My career shifted after one conversation.",
-                name: "Constanza Sanchez",
-                context: "UX Designer · ADPList Mentee"
+                quote: "Ian took the time to share his story and give us honest, helpful advice about working in the field. You could tell how passionate he is about UX, and it made me even more excited to keep pushing forward on my own path.",
+                name: "Constanza Sanchez Peral",
+                context: "Human Factors Engineer Co-Op · General Dynamics Land Systems"
               },
               {
-                quote: "What I appreciate most about Ian is his honesty. He told me what I needed to hear, not what I wanted to hear. That kind of directness, delivered with real care, is hard to find in a mentor.",
+                quote: "Ian was also super open in guiding us toward what makes a great UX-er, and how his own personal experiences lead him to where he is today!",
                 name: "Abdullah Rehman",
-                context: "Product Designer · Mentee"
+                context: "Human Factors graduate group · Campus tour guest"
               },
               {
-                quote: "Ian is one of the most thoughtful systems thinkers I've worked alongside. He sees where complexity comes from before most people even notice it's there.",
-                name: "Ye Ji Lee",
-                context: "UX Researcher · Google"
+                quote: "He is a delightful person to be around and has some of the best advice when it comes to navigating UX obstacles with stakeholders.",
+                name: "Catherine Hinzie",
+                context: "Lead Product Designer, Accessibility · Slack"
               },
               {
-                quote: "The way Ian approaches teaching is the same way he approaches design: he strips away everything unnecessary and goes straight to what matters. I've learned more from his workshops than from formal courses.",
+                quote: "He gives advice from a down-to-earth perspective and, although he has so much to give and so much he has achieved, he is really humble.",
                 name: "Jasmine Ke",
-                context: "Designer · Workshop Attendee"
+                context: "Senior Product Designer · Rokt"
               },
               {
-                quote: "Ian gets the builder mindset. He's one of the few designers I've met who thinks about product and business constraints the same way he thinks about user needs. That's a rare combination.",
-                name: "Enrico F-Léon",
-                context: "Founder · Product Collaborator"
+                quote: "We were two designers, and he taught us the basic principles of good results, he gave us confidence, we showed him how we want to improve, and he was able to make our goals clear, he really gave us a lot of help.",
+                name: "E F-L. Sinatra",
+                context: "Co-founder / Design Director · Lalilala"
               },
               {
-                quote: "Working with Ian raised the bar for how I think about design decisions. He's generous with his thinking and precise in his feedback. Exactly what you want in a collaborator.",
+                quote: "Ian is an amazing mentor to work with. We met through UX Coffee. His superpowers are UX industrial knowledge, encouragement, and interpersonal integrity.",
                 name: "Peixin Fu",
-                context: "UX Designer · Collaborator"
+                context: "Senior Product Designer · Microsoft"
               }
             ].map((t, i) => (
               <motion.div
@@ -832,6 +841,18 @@ export default function HomePage() {
               </motion.div>
             ))}
           </div>
+          <p className="mt-8 text-sm text-stone-400">
+            From recommendations on{' '}
+            <a
+              href="https://www.linkedin.com/in/iansagabaen/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-amber-400 hover:text-amber-300 underline underline-offset-2"
+            >
+              my LinkedIn profile
+            </a>
+            .
+          </p>
         </div>
       </section>
 
