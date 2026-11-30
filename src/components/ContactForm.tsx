@@ -53,11 +53,20 @@ export default function ContactForm() {
     message: useRef<HTMLTextAreaElement>(null)
   };
   const successRef = useRef<HTMLDivElement>(null);
+  // Set when "Send another message" is pressed, so focus goes back to the form.
+  const returningRef = useRef(false);
 
   // Once the success panel has rendered, move focus to it so screen reader and
   // keyboard users land on the confirmation instead of a vanished button.
+  // After "Send another message", the panel (and its focused button) disappears,
+  // so focus moves to the name field rather than falling back to the page top.
   useEffect(() => {
-    if (status === 'success') successRef.current?.focus();
+    if (status === 'success') {
+      successRef.current?.focus();
+    } else if (status === 'idle' && returningRef.current) {
+      returningRef.current = false;
+      fieldRefs.name.current?.focus();
+    }
   }, [status]);
 
   const onChange = (e: ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
@@ -122,7 +131,10 @@ export default function ContactForm() {
         </p>
         <button
           type="button"
-          onClick={() => setStatus('idle')}
+          onClick={() => {
+            returningRef.current = true;
+            setStatus('idle');
+          }}
           className="mt-4 min-h-[44px] px-5 py-2 border border-stone-500 text-stone-200 text-sm font-semibold rounded-full hover:border-amber-400 hover:text-amber-400 transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-400"
         >
           Send another message
