@@ -842,10 +842,10 @@ export default function HomePage() {
 
           <div>
             <ExperienceItem
-              period="2018 - 2026"
+              period="2016 - 2026"
               company="Formerly at Google"
               role="UX Design Lead"
-              description="Led UX strategy for systems serving 30M+ enterprise users across Workspace Security and Cloud. Shaped design patterns adopted across 40+ product teams, standardizing the approach to complex admin workflows. Worked on everything from security dashboards handling thousands of configurations to AI-driven support systems, to customer migrations. Eight years of this has taught me one consistent thing: complexity usually isn't necessary, it's just inherited."
+              description="Led UX strategy for systems serving 30M+ enterprise users across Workspace Security and Cloud. Shaped design patterns adopted across 40+ product teams, standardizing the approach to complex admin workflows. Worked on everything from security dashboards handling thousands of configurations to AI-driven support systems, to customer migrations. Ten years of this has taught me one consistent thing: complexity usually isn't necessary, it's just inherited."
             />
             <ExperienceItem
               period="2015 - 2016"
