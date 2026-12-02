@@ -465,10 +465,45 @@ export default function HomePage() {
               </a>
             </motion.div>
 
-            {/* Greatest Sign Maker */}
+            {/* Riddle Seekers */}
             <motion.div
               {...fadeUp}
               transition={{ delay: 0.2, duration: 0.6 }}
+              className="p-10 bg-stone-800/50 border border-stone-700/60 rounded-3xl hover:border-amber-400/30 transition-colors duration-400"
+            >
+              <span className="text-[10px] uppercase tracking-[0.2em] text-amber-400/70 font-semibold block mb-4">
+                Family Games
+              </span>
+              <h3 className="text-2xl font-medium text-stone-100 mb-6">Riddle Seekers</h3>
+              <div className="space-y-4 text-stone-400 leading-relaxed text-sm">
+                <p>
+                  A free, printable scavenger-hunt maker for families. Pick a theme and your kids' ages, and it writes the riddles and puzzles, gives the host a hiding guide, and builds a finale: a cut-out treasure map, a lockbox code, or a hidden prize. Paper-first and private: nothing is stored or sent.
+                </p>
+              </div>
+              <div className="flex flex-wrap gap-2 mt-8 mb-6">
+                {['Product Design', 'Kids & Family', 'Printable'].map((tag) => (
+                  <span
+                    key={tag}
+                    className="px-3 py-1 bg-stone-900/60 text-stone-400 text-[10px] font-semibold rounded-full uppercase tracking-wider border border-stone-700/50"
+                  >
+                    {tag}
+                  </span>
+                ))}
+              </div>
+              <a
+                href="https://riddleseekers.com"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 px-4 py-2 bg-amber-400 text-stone-950 text-sm font-semibold rounded-lg hover:bg-amber-300 transition-colors"
+              >
+                Visit Riddle Seekers <ArrowUpRight size={14} />
+              </a>
+            </motion.div>
+
+            {/* Greatest Sign Maker */}
+            <motion.div
+              {...fadeUp}
+              transition={{ delay: 0.3, duration: 0.6 }}
               className="p-10 bg-stone-800/50 border border-stone-700/60 rounded-3xl hover:border-amber-400/30 transition-colors duration-400"
             >
               <span className="text-[10px] uppercase tracking-[0.2em] text-amber-400/70 font-semibold block mb-4">
