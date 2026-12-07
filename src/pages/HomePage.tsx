@@ -225,7 +225,7 @@ export default function HomePage() {
               </p>
 
               <p className="text-base text-stone-200 leading-relaxed mb-8">
-                From 2016 to 2026 I was a UX Design Lead at Google, leading UX strategy for enterprise systems across Workspace Security and Cloud. The biggest lesson from those years: complexity usually isn't necessary, it's just inherited. Today I bring that lesson to my own products, like {PRODUCT_NAMES.calendarScout} and {PRODUCT_NAMES.clueTrail}, {CLUE_TRAIL_SUMMARY}, and to the people I teach and mentor.
+                From 2016 to 2026 I spent about ten years designing at Google, leading UX strategy for enterprise systems across Workspace Security and Cloud. The biggest lesson from those years: complexity usually isn't necessary, it's just inherited. Today I bring that lesson to my own products, like {PRODUCT_NAMES.calendarScout} and {PRODUCT_NAMES.clueTrail}, {CLUE_TRAIL_SUMMARY}, and to the people I teach and mentor.
               </p>
 
               <p className="text-base text-stone-200 leading-relaxed mb-14">
@@ -922,7 +922,7 @@ export default function HomePage() {
             <ExperienceItem
               period="2016 - 2026"
               company="Formerly at Google"
-              role="UX Design Lead"
+              role="Designer"
               description="Led UX strategy for systems serving 30M+ enterprise users across Workspace Security and Cloud. Shaped design patterns adopted across 40+ product teams, standardizing the approach to complex admin workflows. Worked on everything from security dashboards handling thousands of configurations to AI-driven support systems, to customer migrations. Ten years of this has taught me one consistent thing: complexity usually isn't necessary, it's just inherited."
             />
             <ExperienceItem

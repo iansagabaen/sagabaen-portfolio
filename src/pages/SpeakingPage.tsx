@@ -347,8 +347,8 @@ export default function SpeakingPage() {
                 <p className="text-lg text-stone-200">
                   Ian Sagabaen (rhymes with Lion) is an independent designer, founder and mentor based in the San
                   Francisco Bay Area. For more than 15 years he has designed products for enterprise teams and
-                  everyday people. He was formerly a UX Design Lead at Google, from 2016 to 2026, where he led
-                  UX strategy for enterprise systems across Workspace Security and Cloud. Today he builds small
+                  everyday people. He is a UX design lead who spent about ten years designing at Google, from 2016 to 2026, where he
+                  led UX strategy for enterprise systems across Workspace Security and Cloud. Today he builds small
                   software products of his own, including {PRODUCT_NAMES.calendarScout} and{' '}
                   {PRODUCT_NAMES.clueTrail}, {CLUE_TRAIL_SUMMARY}.
                 </p>
