@@ -5,6 +5,7 @@ import { ArrowUpRight, Instagram, Linkedin, Mail, Quote } from 'lucide-react';
 import SocialLinks, { INSTAGRAM_URL, LINKEDIN_URL } from '../components/SocialLinks';
 import EmailAddress, { CONTACT_EMAIL, CONTACT_MAILTO } from '../components/EmailAddress';
 import { CLUE_TRAIL_SUMMARY, PRODUCT_NAMES, UX_COFFEE_HOURS } from '../content/names';
+import PrivacyNote from '../components/PrivacyNote';
 
 // ─── Shared animation presets (same as the other pages) ─────────────────────
 const fadeUp = {
@@ -561,6 +562,7 @@ export default function SpeakingPage() {
               Back to portfolio
             </Link>
           </div>
+          <PrivacyNote />
         </footer>
       </div>
     </MotionConfig>

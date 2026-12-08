@@ -4,6 +4,7 @@ import { motion } from 'framer-motion';
 import SocialLinks, { INSTAGRAM_URL, LINKEDIN_URL } from '../components/SocialLinks';
 import EmailAddress, { CONTACT_MAILTO } from '../components/EmailAddress';
 import { UX_COFFEE_HOURS } from '../content/names';
+import PrivacyNote from '../components/PrivacyNote';
 
 const fadeUp = {
   initial: { opacity: 0, y: 24 },
@@ -429,6 +430,7 @@ export default function PodcastPage() {
             ))}
           </div>
         </div>
+        <PrivacyNote />
       </footer>
     </div>
   );

@@ -13,6 +13,7 @@ import SocialLinks, { LINKEDIN_URL, INSTAGRAM_URL } from '../components/SocialLi
 import EmailAddress, { CONTACT_EMAIL, CONTACT_MAILTO } from '../components/EmailAddress';
 import ContactForm from '../components/ContactForm';
 import { CLUE_TRAIL_SUMMARY, PRODUCT_NAMES, UX_COFFEE_HOURS } from '../content/names';
+import PrivacyNote from '../components/PrivacyNote';
 
 // ─── Shared fade-in animation preset ───────────────────────────────────────
 const fadeUp = {
@@ -1046,6 +1047,7 @@ export default function HomePage() {
             ))}
           </div>
         </div>
+        <PrivacyNote />
       </footer>
 
     </div>

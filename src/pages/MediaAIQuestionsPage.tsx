@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import SocialLinks from '../components/SocialLinks';
 import EmailAddress, { CONTACT_MAILTO } from '../components/EmailAddress';
+import PrivacyNote from '../components/PrivacyNote';
 
 const fadeUp = {
   initial: { opacity: 0, y: 24 },
@@ -258,6 +259,7 @@ export default function MediaAIQuestionsPage() {
             ))}
           </div>
         </div>
+        <PrivacyNote />
       </footer>
     </div>
   );

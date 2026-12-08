@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState, type ChangeEvent, type FormEvent } from 'react';
 import { CheckCircle2, AlertCircle } from 'lucide-react';
 import { CONTACT_EMAIL, CONTACT_MAILTO } from './EmailAddress';
+import { track } from '../analytics';
 
 // Netlify Forms contact form.
 // The site is a single-page app, so Netlify cannot see this React form at deploy
@@ -108,6 +109,7 @@ export default function ContactForm() {
       if (!res.ok) throw new Error(`Form post failed with status ${res.status}`);
 
       setStatus('success');
+      track('portfolio_contact_form_submitted');
       setValues(EMPTY);
     } catch {
       setStatus('error');
