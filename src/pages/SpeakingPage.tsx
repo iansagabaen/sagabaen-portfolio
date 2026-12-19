@@ -221,7 +221,7 @@ export default function SpeakingPage() {
           <div className="max-w-6xl mx-auto flex justify-between items-center gap-4">
             <Link to="/" className="flex items-center gap-3 min-w-0 hover:opacity-80 transition-opacity">
               <img
-                src="/images/Generated Image June 29, 2026 - 12_09AM.png"
+                src="/images/lion-logo.webp"
                 alt=""
                 className="w-8 h-8 flex-shrink-0"
                 style={{ borderRadius: '50%', objectFit: 'cover' }}

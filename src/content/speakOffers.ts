@@ -168,7 +168,10 @@ export const ALSO_OFFERS = OFFERS.filter((o) => o.tier === 'also');
 
 function costLine(offer: Offer): string {
   const price = PRICING[offer.id];
-  return `Fee: ${price.students} for ${TRACK_LABELS.students.toLowerCase()}. A signed quote or invoice can be provided in advance.`;
+  const tracks = (['students', 'companies'] as const).map(
+    (track) => `Fee for ${TRACK_LABELS[track].toLowerCase()}: ${price[track]}.`
+  );
+  return `${tracks.join(' ')} A signed quote or invoice can be provided in advance.`;
 }
 
 // Plain-text description a club can paste into a funding form.

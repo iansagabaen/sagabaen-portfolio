@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <title>IS monogram</title>
+  <rect width="64" height="64" rx="12" fill="#0c0a09"/>
+  <g fill="none" stroke="#fbbf24" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M11 17h12M17 17v30M11 47h12"/>
+    <path d="M51 21c-2-3-5-4-9-4-5 0-8 3-8 7 0 10 18 6 18 16 0 4-4 7-9 7-4 0-8-2-10-5"/>
+  </g>
+</svg>

@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState, type ChangeEvent, type FormEvent } from 'react';
 import { Link } from 'react-router-dom';
 import { motion, MotionConfig } from 'framer-motion';
-import { AlertCircle, ArrowUpRight, Check, Clock, Copy, MapPin, Quote, Users } from 'lucide-react';
+import { AlertCircle, Check, Clock, Copy, MapPin, Quote } from 'lucide-react';
 import SocialLinks, { LINKEDIN_URL } from '../components/SocialLinks';
 import EmailAddress, { CONTACT_EMAIL, CONTACT_MAILTO } from '../components/EmailAddress';
 import PrivacyNote from '../components/PrivacyNote';
@@ -16,33 +16,15 @@ import {
   fundingText,
   type Offer
 } from '../content/speakOffers';
+import HEAD from '../content/speakHead.json';
 
-// Draft page for hiring Ian: talks, workshops and Vibe Coding sessions.
-// Route: /speak (unlisted: not in the site nav). Content and pricing live in
+// Page for hiring Ian: talks, workshops and Vibe Coding sessions.
+// Route: /speak (not linked in the site nav). Content and pricing live in
 // src/content/speakOffers.ts. Same look as the other pages (dark stone, amber accents).
-
-// ─── Shared animation presets (same as the other pages) ─────────────────────
-const fadeUp = {
-  initial: { opacity: 0, y: 24 },
-  whileInView: { opacity: 1, y: 0 },
-  viewport: { once: true },
-  transition: { duration: 0.6, ease: [0.25, 0.46, 0.45, 0.94] }
-};
-
-const fadeIn = {
-  initial: { opacity: 0 },
-  whileInView: { opacity: 1 },
-  viewport: { once: true },
-  transition: { duration: 0.7 }
-};
 
 const serif = { fontFamily: "'Cormorant Garamond', serif" };
 
 const EMAIL_HREF = `${CONTACT_MAILTO}?subject=${encodeURIComponent('Speaking and workshop inquiry')}`;
-
-const PAGE_TITLE = 'Speaker, Workshops and Vibe Coding 101 · Ian Sagabaen';
-const PAGE_DESCRIPTION =
-  'Book Ian Sagabaen for a career talk, career workshop or hands-on Vibe Coding 101 session for student clubs, companies and community groups.';
 
 const focusRing =
   'focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-400';
@@ -62,25 +44,32 @@ const audiences = [
   }
 ];
 
-// ─── Page head: title, description and share tags (restored on leave) ───────
+// ─── Page head: title, description and share tags ───────────────────────────
+// The same text (src/content/speakHead.json) is also written into speak.html at
+// build time (vite.config.ts), for link previewers that do not run scripts.
+const HOME_TITLE = 'Ian Sagabaen — Founder, Designer, Mentor';
+
 function usePageHead() {
   useEffect(() => {
-    const previousTitle = document.title;
-    document.title = PAGE_TITLE;
+    const previousTitle = document.title === HEAD.title ? HOME_TITLE : document.title;
+    document.title = HEAD.title;
 
     const added: HTMLMetaElement[] = [];
     const setMeta = (attr: 'name' | 'property', key: string, content: string) => {
+      // Already in the built speak.html: leave it, do not add a second copy.
+      if (document.head.querySelector(`meta[${attr}="${key}"]`)) return;
       const meta = document.createElement('meta');
       meta.setAttribute(attr, key);
       meta.setAttribute('content', content);
       document.head.appendChild(meta);
       added.push(meta);
     };
-    setMeta('name', 'description', PAGE_DESCRIPTION);
-    setMeta('property', 'og:title', PAGE_TITLE);
-    setMeta('property', 'og:description', PAGE_DESCRIPTION);
+    setMeta('name', 'description', HEAD.description);
+    setMeta('property', 'og:title', HEAD.title);
+    setMeta('property', 'og:description', HEAD.description);
     setMeta('property', 'og:type', 'website');
-    setMeta('property', 'og:url', 'https://iansagabaen.com/speak');
+    setMeta('property', 'og:url', HEAD.url);
+    setMeta('property', 'og:image', HEAD.image);
     // Unlisted while in draft: asks search engines not to index the page.
     if (DRAFT_MODE) setMeta('name', 'robots', 'noindex, nofollow');
 
@@ -93,61 +82,44 @@ function usePageHead() {
 }
 
 // ─── Small building blocks ──────────────────────────────────────────────────
-const SectionHeader = ({ id, label, title }: { id: string; label: string; title: string }) => (
-  <div className="mb-10 md:mb-12">
-    <motion.p {...fadeIn} className="text-[11px] uppercase tracking-[0.25em] text-amber-400 font-semibold mb-3">
-      {label}
-    </motion.p>
-    <motion.h2
-      {...fadeUp}
-      id={id}
-      className="text-4xl md:text-5xl font-light tracking-tight text-stone-100"
-      style={serif}
-    >
-      {title}
-    </motion.h2>
-  </div>
+const SectionHeader = ({ id, title }: { id: string; title: string }) => (
+  <h2
+    id={id}
+    className="mb-10 md:mb-12 text-4xl md:text-5xl font-light tracking-tight text-stone-100"
+    style={serif}
+  >
+    {title}
+  </h2>
 );
 
-function OfferCard({ offer, index }: { offer: Offer; index: number }) {
+function OfferCard({ offer }: { offer: Offer }) {
   const core = offer.tier === 'core';
   return (
-    <motion.li
-      {...fadeUp}
-      transition={{ delay: (index % 3) * 0.08, duration: 0.6 }}
+    <li
       className={`p-6 md:p-8 rounded-3xl flex flex-col gap-4 border ${
         core ? 'bg-stone-800/60 border-amber-400/40' : 'bg-stone-800/40 border-stone-700/60'
       }`}
     >
       <article aria-labelledby={`offer-${offer.id}`} className="flex flex-col gap-4 h-full">
-        <p
-          className={`self-start text-[11px] uppercase tracking-[0.2em] font-bold px-3 py-1 rounded-full border ${
-            core
-              ? 'text-stone-950 bg-amber-400 border-amber-400'
-              : 'text-stone-200 border-stone-500'
-          }`}
-        >
-          {core ? 'Core offer' : 'Also available'}
-        </p>
         <h3 id={`offer-${offer.id}`} className="text-2xl font-medium text-stone-100">
           {offer.title}
         </h3>
         <p className="text-stone-300 leading-relaxed text-sm">{offer.summary}</p>
         <dl className="text-sm space-y-3">
           <div>
-            <dt className="text-[11px] uppercase tracking-[0.2em] text-amber-400 font-semibold">Best for</dt>
+            <dt className="text-xs text-amber-400 font-semibold">Best for</dt>
             <dd className="text-stone-200 mt-1">{offer.bestFor}</dd>
           </div>
           <div>
-            <dt className="text-[11px] uppercase tracking-[0.2em] text-amber-400 font-semibold">Length</dt>
+            <dt className="text-xs text-amber-400 font-semibold">Length</dt>
             <dd className="text-stone-200 mt-1">{offer.length}</dd>
           </div>
           <div>
-            <dt className="text-[11px] uppercase tracking-[0.2em] text-amber-400 font-semibold">Format</dt>
+            <dt className="text-xs text-amber-400 font-semibold">Format</dt>
             <dd className="text-stone-200 mt-1">{offer.format}</dd>
           </div>
           <div>
-            <dt className="text-[11px] uppercase tracking-[0.2em] text-amber-400 font-semibold">
+            <dt className="text-xs text-amber-400 font-semibold">
               Attendees walk away with
             </dt>
             <dd className="mt-1">
@@ -160,7 +132,7 @@ function OfferCard({ offer, index }: { offer: Offer; index: number }) {
           </div>
         </dl>
         <div className="mt-auto pt-4 border-t border-stone-700/60 text-sm">
-          <p className="text-[11px] uppercase tracking-[0.2em] text-amber-400 font-semibold mb-2">Pricing</p>
+          <p className="text-xs text-amber-400 font-semibold mb-2">Pricing</p>
           <dl className="space-y-2">
             <div className="flex flex-wrap justify-between gap-x-4">
               <dt className="text-stone-300">{TRACK_LABELS.students}</dt>
@@ -173,12 +145,12 @@ function OfferCard({ offer, index }: { offer: Offer; index: number }) {
           </dl>
         </div>
       </article>
-    </motion.li>
+    </li>
   );
 }
 
 // Copies a block of text and says so, for sighted and screen reader users.
-function CopyButton({ text, label }: { text: string; label: string }) {
+function CopyButton({ text, label, buttonText }: { text: string; label: string; buttonText?: string }) {
   const [state, setState] = useState<'idle' | 'copied' | 'failed'>('idle');
   const timer = useRef<number | undefined>(undefined);
 
@@ -223,8 +195,8 @@ function CopyButton({ text, label }: { text: string; label: string }) {
           <Copy size={16} aria-hidden="true" />
         )}
         <span>
-          {state === 'copied' ? 'Copied' : 'Copy text'}
-          <span className="sr-only"> for {label}</span>
+          {state === 'copied' ? 'Copied' : buttonText ?? 'Copy text'}
+          {!buttonText && <span className="sr-only"> for {label}</span>}
         </span>
       </button>
       <span className="sr-only" role="status" aria-live="polite">
@@ -271,7 +243,7 @@ function buildEmail(v: Inquiry) {
   const body = [
     'Hi Ian,',
     '',
-    `I'd like to talk about booking a session. Here are the details so far.`,
+    "I have a question about a session. Here is what I know so far.",
     '',
     line('Name', v.name),
     line('Organization', v.organization),
@@ -339,8 +311,9 @@ function InquiryForm() {
           Tell me about your event
         </h3>
         <p className="mt-1 text-sm text-stone-300">
-          This opens an email in your own email app, already filled in. Nothing is sent until you press send there.
-          Only your name and organization are required.
+          Just asking is fine: you don't need a date or a budget yet, and sending a message doesn't book anything.
+          This writes an email for you to check and send from your own email app. Only your name and organization are
+          required.
         </p>
       </div>
 
@@ -466,22 +439,26 @@ function InquiryForm() {
         />
       </div>
 
-      <div className="flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-4">
-        <button
-          type="submit"
-          className={`min-h-[48px] px-6 py-3 bg-amber-400 text-stone-950 text-sm font-bold rounded-full hover:bg-amber-300 transition-colors ${focusRing}`}
-        >
-          Prepare my email
-        </button>
+      <button
+        type="submit"
+        className={`w-full sm:w-auto min-h-[48px] px-6 py-3 bg-amber-400 text-stone-950 text-sm font-bold rounded-full hover:bg-amber-300 transition-colors ${focusRing}`}
+      >
+        Write my inquiry email
+      </button>
+
+      <div className="pt-5 border-t border-stone-700/60">
         <p className="text-sm text-stone-300">
-          Or write to{' '}
+          Use webmail, or nothing opens? Copy my address and write to me from your inbox.
+        </p>
+        <div className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-2">
           <a
             href={EMAIL_HREF}
             className={`inline-flex items-center min-h-[44px] font-semibold text-amber-400 underline underline-offset-2 hover:text-amber-300 rounded ${focusRing}`}
           >
             {CONTACT_EMAIL}
           </a>
-        </p>
+          <CopyButton text={CONTACT_EMAIL} label="my email address" buttonText="Copy address" />
+        </div>
       </div>
 
       {prepared && (
@@ -529,6 +506,13 @@ export default function SpeakPage() {
   return (
     <MotionConfig reducedMotion="user">
       <div className="min-h-screen bg-stone-950 text-stone-100 font-sans selection:bg-amber-400 selection:text-stone-950">
+        <a
+          href="#offers"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[60] focus:px-4 focus:py-3 focus:bg-amber-400 focus:text-stone-950 focus:text-sm focus:font-bold focus:rounded-lg"
+        >
+          Skip to sessions and prices
+        </a>
+
         {/* Navigation (same as the Speaking page) */}
         <nav
           aria-label="Main"
@@ -537,22 +521,22 @@ export default function SpeakPage() {
           <div className="max-w-6xl mx-auto flex justify-between items-center gap-4">
             <Link to="/" className="flex items-center gap-3 min-w-0 hover:opacity-80 transition-opacity">
               <img
-                src="/images/Generated Image June 29, 2026 - 12_09AM.png"
+                src="/images/lion-logo.webp"
                 alt=""
                 className="w-8 h-8 flex-shrink-0"
                 style={{ borderRadius: '50%', objectFit: 'cover' }}
               />
-              <span className="text-sm font-semibold tracking-tight text-stone-100 truncate max-[359px]:hidden">
+              <span className="text-sm font-semibold tracking-tight text-stone-100 whitespace-nowrap">
                 Ian Sagabaen
               </span>
             </Link>
             <div className="flex items-center gap-1 sm:gap-2 flex-shrink-0">
-              <SocialLinks placement="header" />
+              <SocialLinks placement="header" className="max-[399px]:hidden" />
               <a
                 href="#book"
                 className="whitespace-nowrap px-5 py-2 border border-amber-400/70 text-amber-400 text-xs font-bold rounded-full hover:bg-amber-400 hover:text-stone-950 transition-all duration-200"
               >
-                Let's Talk
+                Ask a question
               </a>
             </div>
           </div>
@@ -578,15 +562,12 @@ export default function SpeakPage() {
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.9, ease: [0.25, 0.46, 0.45, 0.94] }}
                 >
-                  <p className="inline-block px-4 py-1.5 bg-amber-400/10 text-amber-400 text-[11px] font-bold uppercase tracking-widest rounded-full mb-8 border border-amber-400/20">
-                    Talks · Workshops · Vibe Coding
-                  </p>
                   <h1
                     id="speak-title"
                     className="text-5xl md:text-7xl font-light tracking-tight leading-[1.05] text-white"
                     style={serif}
                   >
-                    Bring a session to <span className="text-amber-400">your group.</span>
+                    Bring a session to your group.
                   </h1>
                 </motion.div>
 
@@ -608,13 +589,13 @@ export default function SpeakPage() {
                       href="#offers"
                       className={`px-6 py-3 bg-amber-400 text-stone-950 text-sm font-bold rounded-full hover:bg-amber-300 transition-colors duration-200 inline-flex items-center gap-2 ${focusRing}`}
                     >
-                      See what I offer <ArrowUpRight size={16} aria-hidden="true" />
+                      See what I offer
                     </a>
                     <a
                       href="#book"
                       className={`px-6 py-3 border border-stone-500 text-stone-100 text-sm font-medium rounded-full hover:border-amber-400/60 hover:text-amber-400 transition-all duration-200 ${focusRing}`}
                     >
-                      Book a session
+                      Ask about a session
                     </a>
                   </div>
                 </motion.div>
@@ -643,61 +624,54 @@ export default function SpeakPage() {
           {/* Who this is for */}
           <section className="py-20 md:py-24 px-6" aria-labelledby="who-title">
             <div className="max-w-6xl mx-auto">
-              <SectionHeader id="who-title" label="Who it's for" title="Made for groups like yours" />
+              <SectionHeader id="who-title" title="Who it's for" />
               <ul className="grid grid-cols-1 md:grid-cols-3 gap-6">
-                {audiences.map((a, i) => (
-                  <motion.li
-                    key={a.title}
-                    {...fadeUp}
-                    transition={{ delay: i * 0.08, duration: 0.6 }}
-                    className="p-6 md:p-8 bg-stone-800/50 border border-stone-700/60 rounded-3xl flex flex-col gap-3"
-                  >
-                    <Users size={20} className="text-amber-400" aria-hidden="true" />
+                {audiences.map((a) => (
+                  <li key={a.title} className="pt-5 border-t border-stone-700 flex flex-col gap-3">
                     <h3 className="text-xl font-medium text-stone-100">{a.title}</h3>
                     <p className="text-stone-300 leading-relaxed text-sm">{a.text}</p>
-                  </motion.li>
+                  </li>
                 ))}
               </ul>
-              <motion.p {...fadeUp} className="mt-8 text-sm text-stone-300 max-w-3xl">
+              <p className="mt-8 text-sm text-stone-300 max-w-3xl">
                 Want to know more about my background and past talks? See my{' '}
                 <Link to="/speaking" className="text-amber-400 hover:text-amber-300 underline underline-offset-2">
                   speaking page
                 </Link>
                 .
-              </motion.p>
+              </p>
             </div>
           </section>
 
           {/* Offers */}
-          <section id="offers" className="py-20 md:py-24 px-6 bg-stone-900/50 scroll-mt-20" aria-labelledby="offers-title">
+          <section id="offers" tabIndex={-1} className="py-20 md:py-24 px-6 bg-stone-900/50 scroll-mt-20 focus:outline-none" aria-labelledby="offers-title">
             <div className="max-w-6xl mx-auto">
-              <SectionHeader id="offers-title" label="The menu" title="What you can book" />
+              <SectionHeader id="offers-title" title="What you can book" />
 
-              <h3 className="text-sm uppercase tracking-[0.2em] text-stone-200 font-bold mb-6">
+              <h3 className="text-lg font-semibold text-stone-100 mb-6">
                 Core offers
               </h3>
               <ul className="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-14">
-                {CORE_OFFERS.map((offer, i) => (
-                  <OfferCard key={offer.id} offer={offer} index={i} />
+                {CORE_OFFERS.map((offer) => (
+                  <OfferCard key={offer.id} offer={offer} />
                 ))}
               </ul>
 
-              <h3 className="text-sm uppercase tracking-[0.2em] text-stone-200 font-bold mb-6">
+              <h3 className="text-lg font-semibold text-stone-100 mb-6">
                 Also available
               </h3>
               <ul className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                {ALSO_OFFERS.map((offer, i) => (
-                  <OfferCard key={offer.id} offer={offer} index={i} />
+                {ALSO_OFFERS.map((offer) => (
+                  <OfferCard key={offer.id} offer={offer} />
                 ))}
               </ul>
 
-              <motion.p {...fadeUp} className="mt-8 text-stone-300 text-sm max-w-3xl leading-relaxed">
+              <p className="mt-8 text-stone-300 text-sm max-w-3xl leading-relaxed">
                 Prices are a starting point. Tell me your budget and I will shape the session to fit. I'm also
                 open to panels, fireside chats and mentorship office hours: ask for a quote.
-              </motion.p>
+              </p>
 
-              <motion.aside
-                {...fadeUp}
+              <aside
                 aria-labelledby="community-rate-title"
                 className="mt-10 p-6 md:p-8 bg-stone-800/50 border border-stone-700/60 rounded-3xl max-w-3xl"
               >
@@ -709,35 +683,30 @@ export default function SpeakPage() {
                   for community groups, first-time hosts and friends of the program. Tell me your situation and
                   we'll find something that works.
                 </p>
-              </motion.aside>
+              </aside>
             </div>
           </section>
 
           {/* Booking made easy */}
           <section id="book" className="py-20 md:py-24 px-6 scroll-mt-20" aria-labelledby="book-title">
             <div className="max-w-6xl mx-auto">
-              <SectionHeader id="book-title" label="Booking made easy" title="What I need from you" />
+              <SectionHeader id="book-title" title="Ask about a session" />
 
               <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16">
                 <div className="space-y-8">
-                  <motion.div {...fadeUp}>
-                    <h3 className="text-xl font-medium text-stone-100 mb-4">Three things help me say yes quickly</h3>
-                    <ol className="space-y-3 text-stone-200 text-sm leading-relaxed">
+                  <div>
+                    <h3 className="text-xl font-medium text-stone-100 mb-4">Helpful if you know them (all optional)</h3>
+                    <ul className="list-disc pl-5 space-y-2 text-stone-200 text-sm leading-relaxed marker:text-amber-400">
                       {[
                         ['Date', 'a day, or just a month if you are still deciding'],
                         ['Audience size', 'a rough number is fine'],
-                                        ['Budget', 'what you have, even if it is not final']
-                      ].map(([term, detail], i) => (
-                        <li key={term} className="flex gap-4 items-baseline">
-                          <span className="text-2xl font-light text-amber-400 leading-none" style={serif} aria-hidden="true">
-                            {String(i + 1).padStart(2, '0')}
-                          </span>
-                          <span>
-                            <span className="font-semibold text-stone-100">{term}:</span> {detail}
-                          </span>
+                        ['Budget', 'what you have, even if it is not final']
+                      ].map(([term, detail]) => (
+                        <li key={term}>
+                          <span className="font-semibold text-stone-100">{term}:</span> {detail}
                         </li>
                       ))}
-                    </ol>
+                    </ul>
                     <p className="mt-4 flex items-center gap-2 text-sm font-semibold text-stone-100">
                       <MapPin size={16} className="text-amber-400 flex-shrink-0" aria-hidden="true" />
                       All sessions are in person.
@@ -746,21 +715,21 @@ export default function SpeakPage() {
                       <Clock size={16} className="text-amber-400 flex-shrink-0" aria-hidden="true" />
                       I usually reply within a few days.
                     </p>
-                  </motion.div>
+                  </div>
 
-                  <motion.div {...fadeUp}>
+                  <div>
                     <InquiryForm />
-                  </motion.div>
+                  </div>
                 </div>
 
                 {/* Funding request text */}
-                <motion.div {...fadeUp} id="funding" className="scroll-mt-24" aria-labelledby="funding-title">
+                <div id="funding" className="scroll-mt-24" aria-labelledby="funding-title">
                   <h3 id="funding-title" className="text-xl font-medium text-stone-100 mb-2">
                     For your funding request
                   </h3>
                   <p className="text-sm text-stone-300 leading-relaxed mb-6">
                     Applying for club or department funds? Open a session, copy the description and paste it into your
-                    form. It already includes the length, format, what attendees leave with, and who I am.
+                    form. It already includes the length, format, both fee levels, what attendees leave with, and who I am.
                   </p>
                   <p className="text-sm text-stone-200 leading-relaxed mb-6">
                     <span className="font-semibold text-stone-100">Need paperwork?</span> A signed quote or invoice
@@ -794,15 +763,15 @@ export default function SpeakPage() {
                       </details>
                     ))}
                   </div>
-                </motion.div>
+                </div>
               </div>
             </div>
           </section>
 
-          {/* Testimonial placeholders */}
+          {/* Testimonials */}
           <section className="py-20 md:py-24 px-6 bg-stone-900/50" aria-labelledby="quotes-title">
             <div className="max-w-6xl mx-auto">
-              <SectionHeader id="quotes-title" label="In their words" title="What hosts say" />
+              <SectionHeader id="quotes-title" title="What people say" />
               {hasPlaceholders && (
                 <p className="-mt-6 mb-8 inline-block px-4 py-2 text-sm text-stone-200 border border-dashed border-stone-500 rounded-xl">
                   <span className="font-bold text-amber-400">Placeholder.</span> Real quotes from hosts will go here.
@@ -810,10 +779,8 @@ export default function SpeakPage() {
               )}
               <ul className="grid grid-cols-1 md:grid-cols-3 gap-6">
                 {TESTIMONIALS.map((q, i) => (
-                  <motion.li
+                  <li
                     key={i}
-                    {...fadeUp}
-                    transition={{ delay: i * 0.08, duration: 0.6 }}
                     className={`p-6 md:p-8 rounded-3xl ${
                       hasPlaceholders
                         ? 'border border-dashed border-stone-500'
@@ -830,11 +797,11 @@ export default function SpeakPage() {
                         <span className="block text-xs text-stone-400 mt-0.5">{q.role}</span>
                       </figcaption>
                     </figure>
-                  </motion.li>
+                  </li>
                 ))}
               </ul>
               {!hasPlaceholders && (
-                <motion.p {...fadeUp} className="mt-8 text-sm text-stone-300">
+                <p className="mt-8 text-sm text-stone-300">
                   From recommendations on{' '}
                   <a
                     href={LINKEDIN_URL}
@@ -846,7 +813,7 @@ export default function SpeakPage() {
                     <span className="sr-only"> (opens in a new tab)</span>
                   </a>
                   .
-                </motion.p>
+                </p>
               )}
             </div>
           </section>

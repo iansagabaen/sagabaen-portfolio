@@ -150,7 +150,7 @@ export default function HomePage() {
             className="flex items-center gap-3 min-w-0"
           >
             <img
-              src="/images/Generated Image June 29, 2026 - 12_09AM.png"
+              src="/images/lion-logo.webp"
               alt="Ian Sagabaen"
               className="w-8 h-8 flex-shrink-0"
               style={{ borderRadius: '50%', objectFit: 'cover' }}
