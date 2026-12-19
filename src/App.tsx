@@ -4,6 +4,7 @@ import PodcastPage from './pages/PodcastPage';
 import MediaAIQuestionsPage from './pages/MediaAIQuestionsPage';
 import MediaHowWeUseAIPage from './pages/MediaHowWeUseAIPage';
 import SpeakingPage from './pages/SpeakingPage';
+import SpeakPage from './pages/SpeakPage';
 
 export default function App() {
   return (
@@ -14,6 +15,8 @@ export default function App() {
         <Route path="/press/ai-questions-answered" element={<MediaAIQuestionsPage />} />
         <Route path="/press/how-we-use-ai" element={<MediaHowWeUseAIPage />} />
         <Route path="/speaking" element={<SpeakingPage />} />
+        {/* Draft, unlisted: not linked from the nav. Content: src/content/speakOffers.ts */}
+        <Route path="/speak" element={<SpeakPage />} />
       </Routes>
     </Router>
   );

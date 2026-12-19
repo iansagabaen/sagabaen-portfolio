@@ -295,6 +295,12 @@ export default function SpeakingPage() {
                     >
                       Invite me to speak <ArrowUpRight size={16} aria-hidden="true" />
                     </a>
+                    <Link
+                      to="/speak"
+                      className="px-6 py-3 border border-amber-400/70 text-amber-400 text-sm font-bold rounded-full hover:bg-amber-400 hover:text-stone-950 transition-all duration-200"
+                    >
+                      Book a session
+                    </Link>
                     <a
                       href="#talks"
                       className="px-6 py-3 border border-stone-600 text-stone-200 text-sm font-medium rounded-full hover:border-amber-400/60 hover:text-amber-400 transition-all duration-200"
@@ -484,7 +490,11 @@ export default function SpeakingPage() {
                 <motion.p {...fadeUp} className="text-stone-300 leading-relaxed mb-8">
                   I work with university clubs, design programs, schools and teams around the Bay Area. Send a
                   note with your audience, date and what you'd like people to walk away with, and we'll shape
-                  the session from there.
+                  the session from there. Ready to book? See{' '}
+                  <Link to="/speak" className="text-amber-400 hover:text-amber-300 underline underline-offset-2">
+                    sessions and pricing
+                  </Link>
+                  .
                 </motion.p>
                 <motion.ul {...fadeUp} className="flex flex-wrap gap-2" aria-label="Session formats">
                   {formats.map((f) => (
