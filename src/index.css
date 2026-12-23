@@ -7,8 +7,18 @@
   -moz-osx-font-smoothing: grayscale;
 }
 
-html {
-  scroll-behavior: smooth;
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+/* /speak: its top bar is fixed from 640px up, so keep anchor and keyboard focus
+   targets clear of it. Below 640px the bar scrolls away and no offset is needed. */
+@media (min-width: 640px) {
+  html:has(.speak-page) {
+    scroll-padding-top: 5.5rem;
+  }
 }
 
 body {

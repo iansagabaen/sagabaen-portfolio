@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState, type ChangeEvent, type FormEvent } from 'react';
 import { Link } from 'react-router-dom';
 import { motion, MotionConfig } from 'framer-motion';
-import { AlertCircle, Check, Clock, Copy, MapPin, Quote } from 'lucide-react';
+import { AlertCircle, Check, Copy, Quote } from 'lucide-react';
 import SocialLinks, { LINKEDIN_URL } from '../components/SocialLinks';
 import EmailAddress, { CONTACT_EMAIL, CONTACT_MAILTO } from '../components/EmailAddress';
 import PrivacyNote from '../components/PrivacyNote';
@@ -47,7 +47,7 @@ const audiences = [
 // ─── Page head: title, description and share tags ───────────────────────────
 // The same text (src/content/speakHead.json) is also written into speak.html at
 // build time (vite.config.ts), for link previewers that do not run scripts.
-const HOME_TITLE = 'Ian Sagabaen — Founder, Designer, Mentor';
+const HOME_TITLE = 'Ian Sagabaen: Founder, Designer, Mentor';
 
 function usePageHead() {
   useEffect(() => {
@@ -101,9 +101,9 @@ function OfferCard({ offer }: { offer: Offer }) {
       }`}
     >
       <article aria-labelledby={`offer-${offer.id}`} className="flex flex-col gap-4 h-full">
-        <h3 id={`offer-${offer.id}`} className="text-2xl font-medium text-stone-100">
+        <h4 id={`offer-${offer.id}`} className="text-2xl font-medium text-stone-100">
           {offer.title}
-        </h3>
+        </h4>
         <p className="text-stone-300 leading-relaxed text-sm">{offer.summary}</p>
         <dl className="text-sm space-y-3">
           <div>
@@ -402,8 +402,7 @@ function InquiryForm() {
             id="speak-audience"
             name="audience"
             type="text"
-            inputMode="numeric"
-            placeholder="For example: about 40"
+            placeholder="For example: about 40, or 30 to 50"
             value={values.audience}
             onChange={onChange}
             className={inputClass}
@@ -473,7 +472,7 @@ function InquiryForm() {
           </p>
           <p className="text-sm text-stone-300">
             If nothing opened, copy the message below and send it to{' '}
-            <a href={prepared.href} className="text-amber-400 underline underline-offset-2 hover:text-amber-300">
+            <a href={prepared.href} className={`text-amber-400 underline underline-offset-2 hover:text-amber-300 rounded ${focusRing}`}>
               {CONTACT_EMAIL}
             </a>{' '}
             yourself.
@@ -505,7 +504,7 @@ export default function SpeakPage() {
 
   return (
     <MotionConfig reducedMotion="user">
-      <div className="min-h-screen bg-stone-950 text-stone-100 font-sans selection:bg-amber-400 selection:text-stone-950">
+      <div className="speak-page min-h-screen bg-stone-950 text-stone-100 font-sans selection:bg-amber-400 selection:text-stone-950">
         <a
           href="#offers"
           className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[60] focus:px-4 focus:py-3 focus:bg-amber-400 focus:text-stone-950 focus:text-sm focus:font-bold focus:rounded-lg"
@@ -516,10 +515,13 @@ export default function SpeakPage() {
         {/* Navigation (same as the Speaking page) */}
         <nav
           aria-label="Main"
-          className="fixed top-0 left-0 right-0 z-50 bg-stone-950/90 backdrop-blur-xl border-b border-stone-800 px-6 py-4"
+          className="relative sm:fixed sm:top-0 sm:left-0 sm:right-0 z-50 bg-stone-950/90 sm:backdrop-blur-xl border-b border-stone-800 px-4 sm:px-6 py-3 sm:py-4"
         >
-          <div className="max-w-6xl mx-auto flex justify-between items-center gap-4">
-            <Link to="/" className="flex items-center gap-3 min-w-0 hover:opacity-80 transition-opacity">
+          <div className="max-w-6xl mx-auto flex flex-wrap justify-between items-center gap-x-4 gap-y-2">
+            <Link
+              to="/"
+              className={`flex items-center gap-3 min-w-0 rounded hover:opacity-80 transition-opacity ${focusRing}`}
+            >
               <img
                 src="/images/lion-logo.webp"
                 alt=""
@@ -531,12 +533,12 @@ export default function SpeakPage() {
               </span>
             </Link>
             <div className="flex items-center gap-1 sm:gap-2 flex-shrink-0">
-              <SocialLinks placement="header" className="max-[399px]:hidden" />
+              <SocialLinks placement="header" className="max-[479px]:hidden" />
               <a
                 href="#book"
-                className="whitespace-nowrap px-5 py-2 border border-amber-400/70 text-amber-400 text-xs font-bold rounded-full hover:bg-amber-400 hover:text-stone-950 transition-all duration-200"
+                className={`whitespace-nowrap px-4 sm:px-5 py-2 border border-amber-400/70 text-amber-400 text-xs font-bold rounded-full hover:bg-amber-400 hover:text-stone-950 transition-all duration-200 ${focusRing}`}
               >
-                Ask a question
+                Ask about a session
               </a>
             </div>
           </div>
@@ -545,7 +547,7 @@ export default function SpeakPage() {
         <main>
           {/* Hero + intro */}
           <section
-            className="relative pt-32 md:pt-40 pb-16 md:pb-24 px-6 overflow-hidden bg-stone-900/50"
+            className="relative pt-12 sm:pt-32 md:pt-40 pb-16 md:pb-24 px-6 overflow-hidden bg-stone-900/50"
             aria-labelledby="speak-title"
           >
             <div className="max-w-6xl mx-auto">
@@ -569,6 +571,10 @@ export default function SpeakPage() {
                   >
                     Bring a session to your group.
                   </h1>
+                  <p className="mt-6 text-lg font-medium text-stone-100 max-w-xl leading-snug">
+                    Sessions run 45 minutes to a full day, always in person. Student clubs pay from $250 and
+                    companies from $1,000.
+                  </p>
                 </motion.div>
 
                 <motion.div
@@ -582,7 +588,7 @@ export default function SpeakPage() {
                     I teach what I use: practical career advice and hands-on building, no jargon.
                   </p>
                   <p className="text-base text-stone-300 leading-relaxed mb-8 max-w-2xl">
-                    Pick a session below, or tell me what your group needs and I'll shape something that fits.
+                    Pick a session below, or describe your group and I'll suggest one.
                   </p>
                   <div className="flex flex-wrap gap-4">
                     <a
@@ -635,7 +641,7 @@ export default function SpeakPage() {
               </ul>
               <p className="mt-8 text-sm text-stone-300 max-w-3xl">
                 Want to know more about my background and past talks? See my{' '}
-                <Link to="/speaking" className="text-amber-400 hover:text-amber-300 underline underline-offset-2">
+                <Link to="/speaking" className={`text-amber-400 hover:text-amber-300 underline underline-offset-2 rounded ${focusRing}`}>
                   speaking page
                 </Link>
                 .
@@ -644,7 +650,7 @@ export default function SpeakPage() {
           </section>
 
           {/* Offers */}
-          <section id="offers" tabIndex={-1} className="py-20 md:py-24 px-6 bg-stone-900/50 scroll-mt-20 focus:outline-none" aria-labelledby="offers-title">
+          <section id="offers" tabIndex={-1} className="py-20 md:py-24 px-6 bg-stone-900/50 focus:outline-none" aria-labelledby="offers-title">
             <div className="max-w-6xl mx-auto">
               <SectionHeader id="offers-title" title="What you can book" />
 
@@ -667,8 +673,18 @@ export default function SpeakPage() {
               </ul>
 
               <p className="mt-8 text-stone-300 text-sm max-w-3xl leading-relaxed">
-                Prices are a starting point. Tell me your budget and I will shape the session to fit. I'm also
-                open to panels, fireside chats and mentorship office hours: ask for a quote.
+                Prices are a starting point. Tell me your budget and we can adjust the length or format to match. I'm
+                also open to panels, fireside chats and mentorship office hours: ask for a quote.
+              </p>
+              <p className="mt-3 text-stone-300 text-sm max-w-3xl leading-relaxed">
+                Applying for club or department funds? Each session has a{' '}
+                <a
+                  href="#funding"
+                  className={`text-amber-400 hover:text-amber-300 underline underline-offset-2 rounded ${focusRing}`}
+                >
+                  description to copy into your funding request
+                </a>
+                , with the fees included.
               </p>
 
               <aside
@@ -688,18 +704,41 @@ export default function SpeakPage() {
           </section>
 
           {/* Booking made easy */}
-          <section id="book" className="py-20 md:py-24 px-6 scroll-mt-20" aria-labelledby="book-title">
+          <section id="book" className="py-20 md:py-24 px-6" aria-labelledby="book-title">
             <div className="max-w-6xl mx-auto">
               <SectionHeader id="book-title" title="Ask about a session" />
 
               <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16">
                 <div className="space-y-8">
                   <div>
+                    <h3 className="text-xl font-medium text-stone-100 mb-4">How booking works</h3>
+                    <ul className="list-disc pl-5 space-y-2 text-stone-200 text-sm leading-relaxed marker:text-amber-400">
+                      {[
+                        ['Where', 'in person around the Bay Area. Farther away is possible if the host covers travel.'],
+                        ['When to ask', 'about three weeks ahead. Sooner can work if my calendar is open.'],
+                        [
+                          'After you write',
+                          'I usually reply within a few days, by email, and we settle the date and details there.'
+                        ],
+                        ['Payment', 'I send an invoice after the session. A quote ahead of time is available on request.']
+                      ].map(([term, detail]) => (
+                        <li key={term}>
+                          <span className="font-semibold text-stone-100">{term}:</span> {detail}
+                        </li>
+                      ))}
+                    </ul>
+                    <p className="mt-4 text-sm text-stone-200 leading-relaxed">
+                      <span className="font-semibold text-stone-100">What I need from you:</span> a room, a screen or
+                      projector, power and Wi-Fi.
+                    </p>
+                  </div>
+
+                  <div>
                     <h3 className="text-xl font-medium text-stone-100 mb-4">Helpful if you know them (all optional)</h3>
                     <ul className="list-disc pl-5 space-y-2 text-stone-200 text-sm leading-relaxed marker:text-amber-400">
                       {[
                         ['Date', 'a day, or just a month if you are still deciding'],
-                        ['Audience size', 'a rough number is fine'],
+                        ['Audience size', 'a rough number or a range is fine'],
                         ['Budget', 'what you have, even if it is not final']
                       ].map(([term, detail]) => (
                         <li key={term}>
@@ -707,14 +746,6 @@ export default function SpeakPage() {
                         </li>
                       ))}
                     </ul>
-                    <p className="mt-4 flex items-center gap-2 text-sm font-semibold text-stone-100">
-                      <MapPin size={16} className="text-amber-400 flex-shrink-0" aria-hidden="true" />
-                      All sessions are in person.
-                    </p>
-                    <p className="mt-2 flex items-center gap-2 text-sm text-stone-300">
-                      <Clock size={16} className="text-amber-400 flex-shrink-0" aria-hidden="true" />
-                      I usually reply within a few days.
-                    </p>
                   </div>
 
                   <div>
@@ -723,7 +754,7 @@ export default function SpeakPage() {
                 </div>
 
                 {/* Funding request text */}
-                <div id="funding" className="scroll-mt-24" aria-labelledby="funding-title">
+                <div id="funding" className="scroll-mt-4 sm:scroll-mt-0" aria-labelledby="funding-title">
                   <h3 id="funding-title" className="text-xl font-medium text-stone-100 mb-2">
                     For your funding request
                   </h3>
@@ -807,7 +838,7 @@ export default function SpeakPage() {
                     href={LINKEDIN_URL}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="text-amber-400 hover:text-amber-300 underline underline-offset-2"
+                    className={`text-amber-400 hover:text-amber-300 underline underline-offset-2 rounded ${focusRing}`}
                   >
                     my LinkedIn profile
                     <span className="sr-only"> (opens in a new tab)</span>
@@ -831,7 +862,7 @@ export default function SpeakPage() {
             </div>
             <Link
               to="/"
-              className="text-xs font-semibold uppercase tracking-widest text-stone-300 hover:text-amber-400 transition-colors"
+              className={`text-xs font-semibold uppercase tracking-widest text-stone-300 hover:text-amber-400 transition-colors rounded ${focusRing}`}
             >
               Back to portfolio
             </Link>

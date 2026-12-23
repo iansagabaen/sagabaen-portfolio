@@ -65,11 +65,11 @@ export const OFFERS: Offer[] = [
     length: '45 minutes (talk plus Q&A)',
     format: 'In person, any group size',
     summary:
-      'A candid talk about starting a design or tech career today, including what the first job really looks like and how to stand out when AI tools are changing the work.',
+      'A candid talk about starting a design or tech career today: what the first job looks like, and how to stand out when AI tools are changing the work.',
     walkAway: [
-      'A clear picture of how design and product careers actually work',
+      'A clear picture of how design and product careers work',
       'Two or three concrete things to do this month',
-      'Honest answers to the questions they were afraid to ask'
+      'Answers to the questions they were afraid to ask'
     ]
   },
   {
@@ -80,10 +80,10 @@ export const OFFERS: Offer[] = [
     length: '2 hours',
     format: 'In person, best with 10 to 40 people',
     summary:
-      'A hands-on session on resumes, portfolios and the first-job reality, with time to work on your own materials and get feedback.',
+      'A hands-on session on resumes, portfolios and what the first job is like, with time to work on your own materials and get feedback.',
     walkAway: [
       'A stronger resume and a plan for their portfolio',
-      'A realistic picture of the job search and the first year on the job',
+      'What the job search and the first year on the job look like',
       'A short list of next steps they chose themselves'
     ]
   },
@@ -110,7 +110,7 @@ export const OFFERS: Offer[] = [
     length: '90 minutes',
     format: 'In person; live feedback on volunteered work',
     summary:
-      'Live feedback on real portfolios and resumes, so the whole room learns from each review.',
+      'Live feedback on portfolios and resumes that attendees volunteer, so the whole room learns from each review.',
     walkAway: [
       'Specific, usable fixes for their own materials',
       'A checklist for what hiring managers look for first'
@@ -128,7 +128,7 @@ export const OFFERS: Offer[] = [
     walkAway: [
       'Practice explaining their work out loud',
       'Feedback on how they come across',
-      'A list of answers to rehearse before real interviews'
+      'A list of answers to rehearse before interviews'
     ]
   },
   {
@@ -139,7 +139,7 @@ export const OFFERS: Offer[] = [
     length: 'Half day or full day',
     format: 'In person',
     summary:
-      'A guided build day: pick an idea in the morning and launch something real by the end, using AI tools and a simple design process.',
+      'A guided build day: pick an idea in the morning and launch a working project by the end, using AI tools and a simple design process.',
     walkAway: [
       'A launched project or prototype',
       'A repeatable way to go from idea to shipped',
